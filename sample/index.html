@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>理系生物 一問一答マスター（全255問）</title>
+    <style>
+        /* =====================================================================
+           完全自己完結型インラインCSS（外部CDN不使用・学校フィルタリング対応）
+           ===================================================================== */
+        :root {
+            --emerald-50: #ecfdf5;
+            --emerald-100: #d1fae5;
+            --emerald-200: #a7f3d0;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --emerald-800: #065f46;
+            --emerald-900: #064e3b;
+            --teal-600: #0d9488;
+            --teal-700: #0f766e;
+            --amber-50: #fffbeb;
+            --amber-100: #fef3c7;
+            --amber-300: #fcd34d;
+            --amber-400: #fbbf24;
+            --amber-500: #f59e0b;
+            --amber-700: #b45309;
+            --amber-800: #92400e;
+            --rose-50: #fff1f2;
+            --rose-100: #ffe4e6;
+            --rose-500: #f43f5e;
+            --rose-600: #e11d48;
+            --rose-900: #881337;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+            --bg-body: #f3f4f6;
+            --border-card: #e5e7eb;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--slate-800);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* アニメーション */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translateY(6px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-card {
+            animation: fadeInScale 0.22s ease-out forwards;
+        }
+
+        /* ヘッダー */
+        .app-header {
+            background: linear-gradient(90deg, var(--emerald-700), var(--emerald-800));
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            color: #ffffff;
+        }
+        .brand-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.15s;
+        }
+        .brand-btn:hover .brand-icon-box {
+            background: rgba(255, 255, 255, 0.28);
+        }
+        .brand-icon-box svg {
+            width: 26px;
+            height: 26px;
+            display: block;
+            color: #ffffff;
+        }
+        .brand-title {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: 0.02em;
+        }
+        .brand-subtitle {
+            font-size: 11px;
+            color: var(--emerald-100);
+            opacity: 0.9;
+        }
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .nav-btn {
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.15s;
+        }
+        .nav-btn.active {
+            background-color: #ffffff;
+            color: var(--emerald-800);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+        .nav-btn.inactive {
+            color: var(--emerald-50);
+            background-color: transparent;
+        }
+        .nav-btn.inactive:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* メインコンテナ */
+        .main-container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 16px 32px;
+            flex-grow: 1;
+        }
+
+        /* カード共通 */
+        .card {
+            background-color: #ffffff;
+            border-radius: 18px;
+            padding: 20px;
+            border: 1px solid var(--border-card);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+        @media (min-width: 640px) {
+            .card {
+                padding: 24px;
+            }
+            .brand-title {
+                font-size: 18px;
+            }
+            .nav-btn {
+                padding: 8px 14px;
+                font-size: 14px;
+            }
+        }
+
+        .stack-lg > * + * { margin-top: 20px; }
+        .stack-md > * + * { margin-top: 16px; }
+        .stack-sm > * + * { margin-top: 10px; }
+
+        /* ダッシュボード */
+        .dash-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .pill-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--emerald-700);
+            background-color: var(--emerald-50);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .dash-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--slate-800);
+            margin-top: 4px;
+        }
+        .dash-score-box {
+            text-align: right;
+        }
+        .dash-percent {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--emerald-600);
+            line-height: 1.1;
+        }
+        .dash-fraction {
+            font-size: 13px;
+            color: var(--slate-500);
+            font-weight: 600;
+        }
+        .progress-track {
+            width: 100%;
+            height: 14px;
+            background-color: var(--slate-100);
+            border-radius: 999px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.06);
+        }
+        .progress-fill-mastered {
+            background-color: var(--emerald-500);
+            height: 100%;
+            transition: width 0.4s ease;
+        }
+        .progress-fill-review {
+            background-color: var(--amber-400);
+            height: 100%;
+            transition: width 0.4s ease;
+        }
+        .dash-legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--slate-600);
+        }
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot-green { background-color: var(--emerald-500); }
+        .dot-amber { background-color: var(--amber-400); }
+        .dot-gray { background-color: var(--slate-300); }
+        .reset-link {
+            font-size: 12px;
+            color: var(--slate-400);
+            text-decoration: underline;
+            transition: color 0.15s;
+        }
+        .reset-link:hover {
+            color: var(--rose-600);
+        }
+
+        /* セクション見出し */
+        .step-heading {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--slate-700);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            background-color: var(--emerald-100);
+            color: var(--emerald-700);
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* 学習モード選択カード */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        @media (min-width: 640px) {
+            .mode-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .mode-label {
+            display: block;
+            cursor: pointer;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+        .mode-card {
+            padding: 16px;
+            border-radius: 14px;
+            border: 2px solid var(--slate-200);
+            background-color: #ffffff;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.15s;
+            height: 100%;
+        }
+        .mode-card:hover {
+            background-color: var(--slate-50);
+        }
+        .mode-label input:checked + .mode-card {
+            border-color: var(--emerald-500);
+            background-color: var(--emerald-50);
+        }
+        .mode-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: var(--emerald-100);
+            color: var(--emerald-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .mode-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+        .mode-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--slate-800);
+        }
+        .mode-desc {
+            font-size: 12px;
+            color: var(--slate-500);
+            margin-top: 3px;
+            line-height: 1.45;
+        }
+
+        /* 単元グリッド */
+        .unit-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .unit-header-row .step-heading {
+            margin-bottom: 0;
+        }
+        .unit-actions {
+            display: flex;
+            gap: 6px;
+        }
+        .text-btn-sm {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.15s;
+        }
+        .text-btn-green { color: var(--emerald-700); }
+        .text-btn-green:hover { background-color: var(--emerald-50); }
+        .text-btn-gray { color: var(--slate-500); }
+        .text-btn-gray:hover { background-color: var(--slate-100); }
+
+        .unit-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media (min-width: 540px) {
+            .unit-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 780px) {
+            .unit-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .unit-item-label {
+            display: block;
+            cursor: pointer;
+            user-select: none;
+        }
+        .unit-chip {
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1.5px solid var(--slate-200);
+            background-color: var(--slate-50);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: all 0.15s;
+        }
+        .unit-chip:hover {
+            background-color: var(--slate-100);
+        }
+        .unit-item-label input:checked + .unit-chip {
+            background-color: var(--emerald-50);
+            border-color: var(--emerald-500);
+            color: var(--emerald-900);
+        }
+        .unit-name {
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .unit-count-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background-color: #ffffff;
+            color: var(--slate-600);
+            border: 1px solid var(--slate-200);
+            flex-shrink: 0;
+        }
+
+        /* フィルター行 */
+        .filters-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            padding-top: 16px;
+            border-top: 1px solid var(--slate-100);
+        }
+        @media (min-width: 700px) {
+            .filters-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--slate-600);
+            margin-bottom: 6px;
+        }
+        .form-control {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--slate-300);
+            background-color: #ffffff;
+            padding: 10px 12px;
+            font-size: 14px;
+            color: var(--slate-800);
+            transition: border-color 0.15s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--emerald-500);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        }
+        .range-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .range-sep {
+            color: var(--slate-400);
+            font-weight: 700;
+        }
+
+        /* スタートボタン */
+        .btn-primary-lg {
+            width: 100%;
+            padding: 16px 24px;
+            border-radius: 16px;
+            background: linear-gradient(90deg, var(--emerald-600), var(--teal-600));
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 0.1s, opacity 0.15s;
+        }
+        .btn-primary-lg:hover:not(:disabled) {
+            background: linear-gradient(90deg, var(--emerald-700), var(--teal-700));
+        }
+        .btn-primary-lg:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+        .btn-primary-lg:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .matched-pill {
+            background-color: rgba(255, 255, 255, 0.22);
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .warning-text {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--rose-600);
+            margin-top: 8px;
+        }
+
+        /* 学習セッション画面 */
+        .study-topbar {
+            background-color: #ffffff;
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--slate-600);
+            padding: 6px 10px;
+            border-radius: 10px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .back-btn:hover {
+            background-color: var(--slate-100);
+            color: var(--slate-900);
+        }
+        .back-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+        .study-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .unit-tag {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: var(--emerald-50);
+            color: var(--emerald-700);
+            border: 1px solid var(--emerald-200);
+        }
+        .progress-counter {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--slate-700);
+            font-variant-numeric: tabular-nums;
+        }
+        .session-bar-track {
+            width: 100%;
+            height: 8px;
+            background-color: var(--slate-200);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .session-bar-fill {
+            height: 100%;
+            background-color: var(--emerald-500);
+            transition: width 0.25s ease;
+        }
+
+        .study-card {
+            background-color: #ffffff;
+            border-radius: 22px;
+            padding: 24px;
+            border: 1px solid var(--border-card);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        @media (min-width: 640px) {
+            .study-card {
+                padding: 32px;
+            }
+        }
+        .q-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .q-badges-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .q-num-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            background-color: var(--slate-800);
+            color: #ffffff;
+        }
+        .status-pill {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .status-unseen { background-color: var(--slate-100); color: var(--slate-500); }
+        .status-mastered { background-color: var(--emerald-100); color: var(--emerald-700); }
+        .status-review { background-color: var(--amber-100); color: var(--amber-700); }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--slate-800);
+            line-height: 1.65;
+            cursor: pointer;
+        }
+        @media (min-width: 640px) {
+            .question-text {
+                font-size: 20px;
+            }
+        }
+
+        /* フラッシュカード操作部 */
+        .fc-footer {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid var(--slate-100);
+        }
+        .fc-reveal-wrap {
+            text-align: center;
+        }
+        .btn-reveal {
+            width: 100%;
+            max-width: 300px;
+            padding: 16px 28px;
+            border-radius: 16px;
+            background-color: var(--emerald-600);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.22);
+            transition: background 0.15s, transform 0.1s;
+        }
+        .btn-reveal:hover {
+            background-color: var(--emerald-700);
+        }
+        .btn-reveal:active {
+            transform: scale(0.98);
+        }
+        .key-hint {
+            font-size: 12px;
+            font-weight: 400;
+            opacity: 0.85;
+            margin-left: 4px;
+        }
+
+        .answer-box {
+            background-color: var(--emerald-50);
+            border: 2px solid var(--emerald-200);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .answer-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: var(--emerald-700);
+            margin-bottom: 6px;
+        }
+        .answer-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--emerald-900);
+            line-height: 1.45;
+        }
+        @media (min-width: 640px) {
+            .answer-text {
+                font-size: 23px;
+            }
+        }
+
+        .grade-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .btn-grade-review {
+            padding: 14px 12px;
+            border-radius: 16px;
+            background-color: var(--amber-50);
+            border: 2px solid var(--amber-300);
+            color: var(--amber-800);
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .btn-grade-review:hover {
+            background-color: var(--amber-100);
+        }
+        .btn-grade-mastered {
+            padding: 14px 12px;
+            border-radius: 16px;
+            background-color: var(--emerald-600);
+            border: 2px solid var(--emerald-600);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 3px 8px rgba(5, 150, 105, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .btn-grade-mastered:hover {
+            background-color: var(--emerald-700);
+        }
+        .sub-hint {
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        /* 4択クイズ */
+        .quiz-footer {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid var(--slate-100);
+        }
+        .quiz-options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .quiz-choice-btn {
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 2px solid var(--slate-200);
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--slate-800);
+            transition: all 0.15s;
+        }
+        .quiz-choice-btn:hover:not(:disabled) {
+            border-color: var(--teal-600);
+            background-color: var(--emerald-50);
+        }
+        .quiz-choice-btn:disabled {
+            cursor: default;
+        }
+        .choice-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: var(--slate-100);
+            color: var(--slate-600);
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .quiz-choice-btn.choice-correct {
+            border-color: var(--emerald-500);
+            background-color: var(--emerald-50);
+            color: var(--emerald-900);
+        }
+        .quiz-choice-btn.choice-correct .choice-letter {
+            background-color: var(--emerald-600);
+            color: #ffffff;
+        }
+        .quiz-choice-btn.choice-wrong {
+            border-color: var(--rose-500);
+            background-color: var(--rose-50);
+            color: var(--rose-900);
+        }
+        .quiz-choice-btn.choice-wrong .choice-letter {
+            background-color: var(--rose-600);
+            color: #ffffff;
+        }
+        .quiz-choice-btn.choice-dimmed {
+            opacity: 0.45;
+        }
+
+        .quiz-feedback-box {
+            margin-top: 16px;
+        }
+        .quiz-banner {
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .quiz-banner.banner-ok {
+            background-color: var(--emerald-100);
+            color: var(--emerald-900);
+        }
+        .quiz-banner.banner-ng {
+            background-color: var(--rose-100);
+            color: var(--rose-900);
+        }
+        .banner-tag {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.85);
+        }
+        .btn-next-q {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 14px;
+            background-color: var(--slate-800);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.15s;
+        }
+        .btn-next-q:hover {
+            background-color: var(--slate-900);
+        }
+        .btn-next-q svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* リザルト画面 */
+        .result-card {
+            text-align: center;
+            padding: 32px 20px;
+        }
+        .result-icon-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background-color: var(--emerald-100);
+            color: var(--emerald-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .result-icon-circle svg {
+            width: 34px;
+            height: 34px;
+        }
+        .result-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--slate-800);
+        }
+        .result-sub {
+            font-size: 13px;
+            color: var(--slate-500);
+            margin-top: 4px;
+        }
+        .result-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 440px;
+            margin: 22px auto;
+        }
+        .stat-box {
+            padding: 14px 8px;
+            border-radius: 14px;
+            border: 1px solid var(--slate-200);
+            background-color: var(--slate-50);
+        }
+        .stat-box.stat-green {
+            background-color: var(--emerald-50);
+            border-color: var(--emerald-200);
+        }
+        .stat-box.stat-amber {
+            background-color: var(--amber-50);
+            border-color: var(--amber-300);
+        }
+        .stat-box-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--slate-500);
+        }
+        .stat-green .stat-box-label { color: var(--emerald-700); }
+        .stat-amber .stat-box-label { color: var(--amber-700); }
+        .stat-box-val {
+            font-size: 24px;
+            font-weight: 800;
+            margin-top: 2px;
+            color: var(--slate-800);
+        }
+        .stat-green .stat-box-val { color: var(--emerald-600); }
+        .stat-amber .stat-box-val { color: var(--amber-700); }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+        @media (min-width: 540px) {
+            .result-actions {
+                flex-direction: row;
+                justify-content: center;
+                max-width: none;
+            }
+        }
+        .btn-amber {
+            padding: 14px 20px;
+            border-radius: 14px;
+            background-color: var(--amber-500);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.25);
+        }
+        .btn-amber:hover {
+            background-color: var(--amber-700);
+        }
+        .btn-dark {
+            padding: 14px 20px;
+            border-radius: 14px;
+            background-color: var(--slate-800);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .btn-dark:hover {
+            background-color: var(--slate-900);
+        }
+
+        /* 一覧・赤シート画面 */
+        .list-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .list-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--slate-800);
+        }
+        .btn-redsheet {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.15s;
+        }
+        .btn-redsheet.on {
+            background-color: var(--rose-500);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(244, 63, 94, 0.25);
+        }
+        .btn-redsheet.off {
+            background-color: var(--slate-200);
+            color: var(--slate-700);
+        }
+        .btn-redsheet svg {
+            width: 16px;
+            height: 16px;
+        }
+        .list-search-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        @media (min-width: 640px) {
+            .list-search-row {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+        .list-sub-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--slate-500);
+            margin-top: 10px;
+        }
+
+        .q-list-item {
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 14px 16px;
+            border: 1px solid var(--border-card);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        @media (min-width: 640px) {
+            .q-list-item {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+            }
+        }
+        .q-list-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+        .q-list-num {
+            font-size: 12px;
+            font-weight: 800;
+            background-color: var(--slate-100);
+            color: var(--slate-700);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+        .q-list-unit {
+            font-size: 11px;
+            font-weight: 700;
+            background-color: var(--emerald-50);
+            color: var(--emerald-700);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+        .q-list-st {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .q-list-q {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--slate-800);
+        }
+        .q-list-ans-wrap {
+            flex-shrink: 0;
+            padding-top: 8px;
+            border-top: 1px solid var(--slate-100);
+        }
+        @media (min-width: 640px) {
+            .q-list-ans-wrap {
+                padding-top: 0;
+                border-top: none;
+                text-align: right;
+            }
+        }
+        .red-sheet-chip {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .red-sheet-hidden {
+            background-color: #ef4444;
+            color: transparent;
+            user-select: none;
+        }
+        .red-sheet-revealed {
+            background-color: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        /* フッター */
+        .app-footer {
+            margin-top: auto;
+            padding: 18px 16px;
+            border-top: 1px solid var(--slate-200);
+            background-color: #ffffff;
+            font-size: 12px;
+            color: var(--slate-500);
+        }
+        .footer-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        @media (min-width: 640px) {
+            .footer-inner {
+                flex-direction: row;
+            }
+        }
+        .footer-link {
+            color: var(--slate-600);
+            text-decoration: underline;
+        }
+        .footer-link:hover {
+            color: var(--emerald-700);
+        }
+
+        /* モーダル */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background-color: rgba(15, 23, 42, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-box {
+            background-color: #ffffff;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 420px;
+            padding: 22px;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+        }
+        .modal-box.modal-lg {
+            max-width: 640px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+        }
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--slate-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .modal-footer {
+            padding: 14px 20px;
+            border-top: 1px solid var(--slate-200);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .btn-modal-cancel {
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--slate-600);
+            background-color: var(--slate-100);
+        }
+        .btn-modal-danger {
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: var(--rose-600);
+        }
+        .btn-modal-green {
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: var(--emerald-600);
+        }
+        .notice-box {
+            background-color: var(--emerald-50);
+            border: 1px solid var(--emerald-200);
+            color: var(--emerald-900);
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+        .textarea-code {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--slate-300);
+            padding: 10px 12px;
+            font-size: 12px;
+            font-family: monospace;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ヘッダーナビゲーション -->
+    <header class="app-header">
+        <div class="header-inner">
+            <button type="button" onclick="switchTab('home')" class="brand-btn">
+                <div class="brand-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 3h6"></path>
+                        <path d="M10 3v5.172a2 2 0 0 1-.586 1.414l-4.828 4.828A2 2 0 0 0 4 15.828V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.172a2 2 0 0 0-.586-1.414l-4.828-4.828A2 2 0 0 1 14 8.172V3"></path>
+                        <path d="M6 15h12"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">理系生物 一問一答マスター</div>
+                    <div class="brand-subtitle">High School Biology Drill</div>
+                </div>
+            </button>
+
+            <nav class="header-nav">
+                <button type="button" id="nav-home" onclick="switchTab('home')" class="nav-btn active">出題設定</button>
+                <button type="button" id="nav-list" onclick="switchTab('list')" class="nav-btn inactive">一覧・赤シート</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ領域 -->
+    <main class="main-container">
+
+        <!-- ==================== 1. ホーム（出題設定）画面 ==================== -->
+        <section id="view-home" class="stack-lg animate-card">
+            
+            <!-- 全体進捗ダッシュボード -->
+            <div class="card">
+                <div class="dash-top">
+                    <div>
+                        <span class="pill-badge">学習ステータス</span>
+                        <h2 class="dash-title">全体の習得状況</h2>
+                    </div>
+                    <div class="dash-score-box">
+                        <div id="stat-percent" class="dash-percent">0%</div>
+                        <div id="stat-fraction" class="dash-fraction">0 / 255 問 習得済</div>
+                    </div>
+                </div>
+
+                <div class="progress-track">
+                    <div id="bar-mastered" class="progress-fill-mastered" style="width: 0%"></div>
+                    <div id="bar-review" class="progress-fill-review" style="width: 0%"></div>
+                </div>
+
+                <div class="dash-legend">
+                    <div class="legend-items">
+                        <span class="legend-item"><span class="dot dot-green"></span>覚えた (○): <strong id="count-mastered">0</strong></span>
+                        <span class="legend-item"><span class="dot dot-amber"></span>まだ (×): <strong id="count-review">0</strong></span>
+                        <span class="legend-item"><span class="dot dot-gray"></span>未学習: <strong id="count-unseen">255</strong></span>
+                    </div>
+                    <button type="button" onclick="openResetModal()" class="reset-link">記録をリセット</button>
+                </div>
+            </div>
+
+            <!-- 出題設定カード -->
+            <div class="card stack-lg">
+                <!-- 1. 学習モード選択 -->
+                <div>
+                    <h3 class="step-heading">
+                        <span class="step-num">1</span>
+                        <span>学習モードを選ぶ</span>
+                    </h3>
+                    <div class="mode-grid">
+                        <label class="mode-label">
+                            <input type="radio" name="studyMode" value="flashcard" class="sr-only" checked>
+                            <div class="mode-card">
+                                <div class="mode-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="mode-title">一問一答（フラッシュカード）</div>
+                                    <p class="mode-desc">答えを思い浮かべてカードをめくり、自己判定でテンポよく暗記</p>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="mode-label">
+                            <input type="radio" name="studyMode" value="quiz4" class="sr-only">
+                            <div class="mode-card">
+                                <div class="mode-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="mode-title">4択クイズ演習</div>
+                                    <p class="mode-desc">自動生成された4つの選択肢からタップで回答・即時正誤判定</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 2. 単元フィルター -->
+                <div>
+                    <div class="unit-header-row">
+                        <h3 class="step-heading">
+                            <span class="step-num">2</span>
+                            <span>出題する単元を選ぶ</span>
+                        </h3>
+                        <div class="unit-actions">
+                            <button type="button" onclick="toggleAllUnits(true)" class="text-btn-sm text-btn-green">すべて選択</button>
+                            <button type="button" onclick="toggleAllUnits(false)" class="text-btn-sm text-btn-gray">すべて解除</button>
+                        </div>
+                    </div>
+                    <div id="unit-checkbox-grid" class="unit-grid"></div>
+                </div>
+
+                <!-- 3. 詳細条件 -->
+                <div class="filters-grid">
+                    <div>
+                        <label for="filter-status" class="field-label">出題対象フィルター</label>
+                        <select id="filter-status" onchange="updateMatchedCount()" class="form-control">
+                            <option value="all">すべての問題</option>
+                            <option value="unmastered">未学習＋まだ(×)のみ</option>
+                            <option value="review">まだ(×)のみ集中復習</option>
+                            <option value="mastered">覚えた(○)のみ復習</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="field-label">問題番号の範囲指定（任意）</label>
+                        <div class="range-row">
+                            <input type="number" id="range-start" placeholder="例: 1" min="1" oninput="updateMatchedCount()" class="form-control">
+                            <span class="range-sep">〜</span>
+                            <input type="number" id="range-end" placeholder="例: 110" min="1" oninput="updateMatchedCount()" class="form-control">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="filter-order" class="field-label">出題順序</label>
+                        <select id="filter-order" class="form-control">
+                            <option value="random">ランダム出題（シャッフル）</option>
+                            <option value="number">問題番号順</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- スタートボタン -->
+                <div>
+                    <button type="button" id="btn-start-session" onclick="startSession()" class="btn-primary-lg">
+                        <span>学習をスタートする</span>
+                        <span id="matched-badge" class="matched-pill">全255問</span>
+                    </button>
+                    <p id="start-warning" class="warning-text hidden">
+                        条件に一致する問題が0問です。単元やフィルター条件を変更してください。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 学習セッション画面 ==================== -->
+        <section id="view-study" class="hidden stack-md">
+            <div class="study-topbar">
+                <button type="button" onclick="exitSession()" class="back-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>中断して戻る</span>
+                </button>
+
+                <div class="study-meta">
+                    <span id="study-unit-tag" class="unit-tag">単元名</span>
+                    <span id="study-progress-text" class="progress-counter">1 / 20</span>
+                </div>
+            </div>
+
+            <div class="session-bar-track">
+                <div id="study-progress-bar" class="session-bar-fill" style="width: 5%"></div>
+            </div>
+
+            <div id="study-card-container" class="study-card">
+                <div>
+                    <div class="q-header-row">
+                        <div class="q-badges-left">
+                            <span id="q-number-badge" class="q-num-badge">問 (1)</span>
+                        </div>
+                        <span id="q-status-badge" class="status-pill status-unseen">未学習</span>
+                    </div>
+
+                    <p id="q-text" onclick="onQuestionTextClick()" class="question-text">
+                        問題文がここに表示されます。
+                    </p>
+                </div>
+
+                <!-- フラッシュカード操作 -->
+                <div id="area-flashcard" class="fc-footer">
+                    <div id="fc-hidden-box" class="fc-reveal-wrap">
+                        <button type="button" onclick="revealFlashcard()" class="btn-reveal">
+                            答えを見る <span class="key-hint">(Space)</span>
+                        </button>
+                    </div>
+
+                    <div id="fc-revealed-box" class="hidden animate-card">
+                        <div class="answer-box">
+                            <span class="answer-label">ANSWER</span>
+                            <p id="fc-answer-text" class="answer-text">解答テキスト</p>
+                        </div>
+
+                        <div class="grade-grid">
+                            <button type="button" onclick="gradeFlashcard('review')" class="btn-grade-review">
+                                <span>まだ・復習する (×)</span>
+                                <span class="sub-hint">キー: 1 または ←</span>
+                            </button>
+                            <button type="button" onclick="gradeFlashcard('mastered')" class="btn-grade-mastered">
+                                <span>覚えた！ (○)</span>
+                                <span class="sub-hint">キー: 2 または →</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4択クイズ操作 -->
+                <div id="area-quiz4" class="hidden quiz-footer">
+                    <div id="quiz4-options" class="quiz-options-list"></div>
+
+                    <div id="quiz4-feedback" class="hidden quiz-feedback-box animate-card">
+                        <div id="quiz4-result-banner" class="quiz-banner banner-ok">
+                            <span id="quiz4-result-msg">正解！</span>
+                            <span id="quiz4-auto-status" class="banner-tag"></span>
+                        </div>
+                        <button type="button" onclick="nextQuestion()" class="btn-next-q">
+                            <span>次の問題へ</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. セッション完了リザルト画面 ==================== -->
+        <section id="view-result" class="hidden animate-card">
+            <div class="card result-card">
+                <div class="result-icon-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+
+                <h2 class="result-title">演習おつかれさまでした！</h2>
+                <p id="res-accuracy-text" class="result-sub">正答率：0%（学習記録は端末に保存されました）</p>
+
+                <div class="result-stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-box-label">出題数</div>
+                        <div id="res-total" class="stat-box-val">0</div>
+                    </div>
+                    <div class="stat-box stat-green">
+                        <div class="stat-box-label">覚えた (○)</div>
+                        <div id="res-correct" class="stat-box-val">0</div>
+                    </div>
+                    <div class="stat-box stat-amber">
+                        <div class="stat-box-label">まだ (×)</div>
+                        <div id="res-wrong" class="stat-box-val">0</div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button type="button" id="btn-retry-wrong" onclick="retryWrongQuestions()" class="btn-amber">
+                        間違えた問題だけ復習する（<span id="res-wrong-btn-count">0</span>問）
+                    </button>
+                    <button type="button" onclick="switchTab('home')" class="btn-dark">
+                        設定画面に戻る
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 一覧・赤シート画面 ==================== -->
+        <section id="view-list" class="hidden stack-md animate-card">
+            <div class="card">
+                <div class="list-toolbar">
+                    <h2 class="list-title">全問題一覧・赤シート復習</h2>
+                    <button type="button" id="btn-toggle-redsheet" onclick="toggleGlobalRedSheet()" class="btn-redsheet on">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <span id="redsheet-btn-label">赤シートモード：ON（答えを隠す）</span>
+                    </button>
+                </div>
+
+                <div class="list-search-row">
+                    <input type="text" id="list-search-input" oninput="renderQuestionList()" placeholder="キーワードまたは番号で検索（例：ミトコンドリア、61...）" class="form-control">
+                    <select id="list-unit-select" onchange="renderQuestionList()" class="form-control">
+                        <option value="ALL">すべての単元（255問）</option>
+                    </select>
+                </div>
+
+                <div class="list-sub-info">
+                    <span id="list-count-info">255 件を表示中</span>
+                    <span>※赤枠をタップすると個別に答えをめくれます</span>
+                </div>
+            </div>
+
+            <div id="question-list-container" class="stack-sm"></div>
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="app-footer">
+        <div class="footer-inner">
+            <span>理系生物 一問一答マスター（収録問題数：<span id="footer-total-count">255</span>問 / 完全オフライン動作対応）</span>
+            <button type="button" onclick="openTeacherModal()" class="footer-link">
+                先生向け：問題データの確認・追加・書き出し
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== モーダル：進捗リセット確認 ==================== -->
+    <div id="modal-reset" class="hidden modal-backdrop">
+        <div class="modal-box stack-md animate-card">
+            <h3 style="font-size:17px; font-weight:700;">学習記録をリセットしますか？</h3>
+            <p style="font-size:13px; color:var(--slate-600);">
+                これまでの「覚えた (○)」「まだ (×)」の記録がすべて消去され、未学習の状態に戻ります。この操作は取り消せません。
+            </p>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" onclick="closeResetModal()" class="btn-modal-cancel">キャンセル</button>
+                <button type="button" onclick="confirmResetProgress()" class="btn-modal-danger">リセットする</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== モーダル：先生向けデータ管理 ==================== -->
+    <div id="modal-teacher" class="hidden modal-backdrop">
+        <div class="modal-box modal-lg animate-card">
+            <div class="modal-header">
+                <h3 style="font-size:16px; font-weight:700;">先生向け：問題データの管理・エクスポート</h3>
+                <button type="button" onclick="closeTeacherModal()" style="font-size:18px; font-weight:700; color:var(--slate-500); padding:4px 8px;">✕</button>
+            </div>
+
+            <div class="modal-body stack-md">
+                <div class="notice-box">
+                    このHTMLファイルは外部通信を一切使わない「完全自己完結型」です。全255問が内部に組み込まれているため、学校のネットワーク制限下やiPad・スマホでもそのまま正常に表示されます。
+                </div>
+
+                <div class="stack-sm">
+                    <h4 style="font-size:13px; font-weight:700;">1. 現在の全問題データを書き出す</h4>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                        <button type="button" onclick="exportData('csv')" class="btn-modal-cancel" style="background:var(--slate-800); color:#fff;">
+                            CSV形式でダウンロード
+                        </button>
+                        <button type="button" onclick="exportData('json')" class="btn-modal-green">
+                            JSON形式でダウンロード
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stack-sm" style="padding-top:12px; border-top:1px solid var(--slate-200);">
+                    <h4 style="font-size:13px; font-weight:700;">2. 問題を追加する（タブ区切り・CSV貼り付け）</h4>
+                    <p style="font-size:12px; color:var(--slate-500);">
+                        「番号[Tab]単元[Tab]問題文[Tab]答え」または「(番号)問題文[Tab](番号)答え」の形式で貼り付けて追加できます。
+                    </p>
+                    <textarea id="teacher-import-text" rows="4" placeholder="(727)新しい問題文をここに入力	(727)答え" class="textarea-code"></textarea>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                        <span id="teacher-import-msg" style="font-size:12px; font-weight:700;"></span>
+                        <button type="button" onclick="importCustomQuestions()" class="btn-modal-green">リストに追加する</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" onclick="closeTeacherModal()" class="btn-modal-cancel">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 全255問 収録データベース（問題番号 1〜110, 582〜726）
+        // =========================================================================
+        const DEFAULT_QUESTIONS = [
+            // --- 1〜25: 細胞と分子 ---
+            { num: 1, unit: "細胞と分子", q: "細菌の細胞を構成する有機物のなかで最も多い物質は何か。", a: "タンパク質" },
+            { num: 2, unit: "細胞と分子", q: "原形質は大きく2つに分けられる。それは何と何か。", a: "核と細胞質" },
+            { num: 3, unit: "細胞と分子", q: "細胞小器官の間をうめる液状の成分を何というか。", a: "細胞質基質" },
+            { num: 4, unit: "細胞と分子", q: "染色体を含み酢酸オルセインでよく染まる細胞小器官は何か。", a: "核" },
+            { num: 5, unit: "細胞と分子", q: "細胞質の最外層の構造でリン脂質とタンパク質からなる部分は何か。", a: "細胞膜" },
+            { num: 6, unit: "細胞と分子", q: "細胞膜に備わる，特定の物質だけを透過させる性質を何というか。", a: "選択的透過性" },
+            { num: 7, unit: "細胞と分子", q: "細胞膜を貫通するタンパク質で，水分子を輸送するものを何というか。", a: "アクアポリン" },
+            { num: 8, unit: "細胞と分子", q: "細胞膜を貫通するタンパク質で，イオン濃度の高い方から低い方へ，決まった種類のイオンだけを通すものを何というか。", a: "イオンチャネル" },
+            { num: 9, unit: "細胞と分子", q: "細胞膜における，濃度勾配に従った物質輸送を何というか。", a: "受動輸送" },
+            { num: 10, unit: "細胞と分子", q: "細胞膜における，濃度勾配に逆らった物質輸送を何というか。", a: "能動輸送" },
+            { num: 11, unit: "細胞と分子", q: "細胞膜を貫通するタンパク質で，イオンを能動輸送するものは何か。", a: "イオンポンプ" },
+            { num: 12, unit: "細胞と分子", q: "アミノ酸の基本構造は，1つの炭素原子に水素原子，側鎖，アミノ基ともう1つは何が結合しているか。", a: "カルボキシ基" },
+            { num: 13, unit: "細胞と分子", q: "隣り合うアミノ酸のカルボキシ基とアミノ基から水1分子が除かれてできる結合を何というか。", a: "ペプチド結合" },
+            { num: 14, unit: "細胞と分子", q: "2個以上のアミノ酸がペプチド結合でつながった分子を何というか。", a: "ペプチド" },
+            { num: 15, unit: "細胞と分子", q: "ペプチドで，特に多数のアミノ酸がつながったものを何というか。", a: "ポリペプチド" },
+            { num: 16, unit: "細胞と分子", q: "タンパク質のアミノ酸配列を何というか。", a: "一次構造" },
+            { num: 17, unit: "細胞と分子", q: "ポリペプチドのジグザグ状やらせん状の部分的な立体構造を何というか。", a: "二次構造" },
+            { num: 18, unit: "細胞と分子", q: "ポリペプチド内のシステインの側鎖間につくられる結合を何というか。", a: "S‐S結合" },
+            { num: 19, unit: "細胞と分子", q: "三次構造をとった複数のポリペプチドが集合して複合体をつくるとき，この複合体の立体構造を何というか。", a: "四次構造" },
+            { num: 20, unit: "細胞と分子", q: "高温や極端なpHによって，タンパク質の立体構造が崩れて性質が変化することを何というか。", a: "変性" },
+            { num: 21, unit: "細胞と分子", q: "Na＋とK＋の能動輸送にはたらく，膜貫通タンパク質を何というか。", a: "ナトリウムポンプ" },
+            { num: 22, unit: "細胞と分子", q: "膜電位の変化により透過性が変化するイオンチャネルを何というか。", a: "電位依存性イオンチャネル" },
+            { num: 23, unit: "細胞と分子", q: "リガンドと呼ばれる分子が特異的に結合することにより，イオンの透過性が変化するイオンチャネルを何というか。", a: "リガンド依存性イオンチャネル" },
+            { num: 24, unit: "細胞と分子", q: "細胞外の情報を間接的に細胞内に伝える情報伝達物質を何というか。", a: "セカンドメッセンジャー" },
+            { num: 25, unit: "細胞と分子", q: "神経細胞間の情報伝達にはたらく伝達物質を何というか。", a: "神経伝達物質" },
+
+            // --- 26〜31: 細胞骨格・運動 ---
+            { num: 26, unit: "細胞骨格・運動", q: "アクチンフィラメントを構成するタンパク質は何か。", a: "アクチン" },
+            { num: 27, unit: "細胞骨格・運動", q: "ミオシンのようにATPを分解した際に得られるエネルギーによって細胞の運動を発生させるようなタンパク質を何というか。", a: "モータータンパク質" },
+            { num: 28, unit: "細胞骨格・運動", q: "微小管を構成するタンパク質は何か。", a: "チューブリン" },
+            { num: 29, unit: "細胞骨格・運動", q: "べん毛や繊毛にみられる2本の微小管が対になった構造を何というか。", a: "二連微小管" },
+            { num: 30, unit: "細胞骨格・運動", q: "べん毛や繊毛では，9つの二連微小管が同心円状に並び，その中央に対にならない2本の微小管がある。この微小管を何というか。", a: "中心微小管" },
+            { num: 31, unit: "細胞骨格・運動", q: "二連微小管をつなぐモータータンパク質は何か。", a: "ダイニン" },
+
+            // --- 32〜47: 免疫 ---
+            { num: 32, unit: "免疫", q: "ヒトが生まれながらにもっている免疫システムを何というか。", a: "自然免疫" },
+            { num: 33, unit: "免疫", q: "マクロファージやT細胞などが分泌する情報伝達物質の総称は何か。", a: "サイトカイン" },
+            { num: 34, unit: "免疫", q: "自然免疫に対してリンパ球のはたらきによる免疫を何というか。", a: "適応免疫（獲得免疫）" },
+            { num: 35, unit: "免疫", q: "適応免疫の一種で，B細胞が産生する抗体による免疫を何というか。", a: "体液性免疫" },
+            { num: 36, unit: "免疫", q: "ヒトの細胞の表面には，自己の細胞であることを示す目印がある。この目印を何というか。", a: "MHCタンパク質" },
+            { num: 37, unit: "免疫", q: "異物を食作用で取り込み，T細胞に抗原提示する細胞は何か。", a: "樹状細胞" },
+            { num: 38, unit: "免疫", q: "T細胞にはMHCタンパク質にのせて提示された抗原のみを認識する受容体がある。この受容体を何というか。", a: "T細胞受容体（TCR）" },
+            { num: 39, unit: "免疫", q: "感染細胞を直接攻撃するT細胞は何か。", a: "キラーT細胞" },
+            { num: 40, unit: "免疫", q: "マクロファージの食作用を強化させるT細胞は何か。", a: "ヘルパーT細胞" },
+            { num: 41, unit: "免疫", q: "抗体が抗原と結合して抗原を無毒化する反応を何というか。", a: "抗原抗体反応" },
+            { num: 42, unit: "免疫", q: "抗体は何というタンパク質でできているか。", a: "免疫グロブリン" },
+            { num: 43, unit: "免疫", q: "免疫グロブリンを構成するポリペプチドのうち，長いものを何というか。", a: "H鎖" },
+            { num: 44, unit: "免疫", q: "免疫グロブリンを構成するポリペプチドのうち，短いものを何というか。", a: "L鎖" },
+            { num: 45, unit: "免疫", q: "H鎖とL鎖の先端部分は，抗原との結合部位であるが，対応する抗原に応じた立体構造をとる。この部分を何というか。", a: "可変部" },
+            { num: 46, unit: "免疫", q: "免疫グロブリンの可変部に対して，抗体の種類にかかわらずほぼ一定の構造をとる部分を何というか。", a: "定常部" },
+            { num: 47, unit: "免疫", q: "タンパク質のような大きな分子が抗原となる場合，その一部の構造を抗原として認識して結合する。この抗体が結合する部位を何というか。", a: "エピトープ" },
+
+            // --- 48〜65: 酵素と代謝の基本 ---
+            { num: 48, unit: "酵素と代謝の基本", q: "化学反応の前後でそれ自身は変化することなく，一般的に反応を促進する物質を何というか。", a: "触媒" },
+            { num: 49, unit: "酵素と代謝の基本", q: "生体内で触媒としてはたらいているタンパク質を何というか。", a: "酵素" },
+            { num: 50, unit: "酵素と代謝の基本", q: "酵素がはたらきかける相手の物質を何というか。", a: "基質" },
+            { num: 51, unit: "酵素と代謝の基本", q: "酵素が化学反応を進めるとき，酵素は基質と結合した中間状態をとる。この状態を何というか。", a: "酵素基質複合体" },
+            { num: 52, unit: "酵素と代謝の基本", q: "酵素が特定の物質のみにはたらきかける性質を何というか。", a: "基質特異性" },
+            { num: 53, unit: "酵素と代謝の基本", q: "酵素の活性が最も高くなる温度を何というか。", a: "最適温度" },
+            { num: 54, unit: "酵素と代謝の基本", q: "酵素の活性が最も高くなるpHを何というか。", a: "最適pH" },
+            { num: 55, unit: "酵素と代謝の基本", q: "高温や極端なpHなどの条件によって酵素タンパク質が変性することで，酵素の活性が失われることを何というか。", a: "失活" },
+            { num: 56, unit: "酵素と代謝の基本", q: "基質と似た物質（阻害物質）が存在した場合，酵素の反応が阻害される。このような阻害を何というか。", a: "競争的阻害" },
+            { num: 57, unit: "酵素と代謝の基本", q: "酵素の活性に不可欠な物質で，酵素の本体のタンパク質に弱く結合しているので，容易に離れたり結びついたりする物質を何というか。", a: "補酵素" },
+            { num: 58, unit: "酵素と代謝の基本", q: "最終生成物が一連の化学反応の初期の段階に関係する酵素の活性を調節することで最終生成物の濃度を一定に保つしくみを何というか。", a: "フィードバック調節" },
+            { num: 59, unit: "酵素と代謝の基本", q: "酵素の活性部位とは異なり，特定の物質が結合することで活性部位の構造が変化することがある。この部位を何というか。", a: "アロステリック部位" },
+            { num: 60, unit: "酵素と代謝の基本", q: "アロステリック部位の構造をもつ酵素を何というか。", a: "アロステリック酵素" },
+            { num: 61, unit: "酵素と代謝の基本", q: "代謝におけるエネルギーの運び手となる物質で，エネルギー通貨ともいわれる物質は何か。", a: "ATP" },
+            { num: 62, unit: "酵素と代謝の基本", q: "ATPの正式な名称は何というか。", a: "アデノシン三リン酸" },
+            { num: 63, unit: "酵素と代謝の基本", q: "化学反応は一時的にエネルギーの高い中間状態を経て起こる。この中間状態と初期状態とのエネルギー差を何というか。", a: "活性化エネルギー" },
+            { num: 64, unit: "酵素と代謝の基本", q: "単純な物質から複雑な物質がつくられる代謝反応を何というか。", a: "同化" },
+            { num: 65, unit: "酵素と代謝の基本", q: "複雑な物質が単純な物質に分解される代謝反応を何というか。", a: "異化" },
+
+            // --- 66〜80: 呼吸と発酵 ---
+            { num: 66, unit: "呼吸と発酵", q: "呼吸の解糖系は細胞のどこで行われるか。", a: "細胞質基質" },
+            { num: 67, unit: "呼吸と発酵", q: "呼吸の過程で，呼吸基質の有機物がピルビン酸にまで分解される過程を何というか。", a: "解糖系" },
+            { num: 68, unit: "呼吸と発酵", q: "解糖系での酸化還元反応の結果生じる還元型補酵素は何か。", a: "NADH" },
+            { num: 69, unit: "呼吸と発酵", q: "解糖系で生じるピルビン酸を二酸化炭素にまで分解する回路反応を何というか。", a: "クエン酸回路" },
+            { num: 70, unit: "呼吸と発酵", q: "呼吸のクエン酸回路はミトコンドリアのどこで行われる反応系か。", a: "マトリックス" },
+            { num: 71, unit: "呼吸と発酵", q: "呼吸の電子伝達系は，ミトコンドリアのどこで行われるか。", a: "内膜" },
+            { num: 72, unit: "呼吸と発酵", q: "解糖系での酸化還元反応にはたらく酵素は何か。", a: "脱水素酵素" },
+            { num: 73, unit: "呼吸と発酵", q: "クエン酸回路でのピルビン酸から二酸化炭素を奪う反応にはたらく酵素は何か。", a: "脱炭酸酵素" },
+            { num: 74, unit: "呼吸と発酵", q: "呼吸の電子伝達系で行われるADPのリン酸化を何というか。", a: "酸化的リン酸化" },
+            { num: 75, unit: "呼吸と発酵", q: "呼吸によって呼吸基質が分解されたときに，放出されたCO2と吸収されたO2の体積比（CO2/O2）を何というか。", a: "呼吸商" },
+            { num: 76, unit: "呼吸と発酵", q: "微生物が嫌気的条件で糖を分解してアルコールや乳酸を生成する代謝反応を何というか。", a: "発酵" },
+            { num: 77, unit: "呼吸と発酵", q: "発酵のうち，グルコースをエタノールと二酸化炭素に分解して，その過程でATPを合成する反応を何というか。", a: "アルコール発酵" },
+            { num: 78, unit: "呼吸と発酵", q: "発酵のうち，グルコースを乳酸に分解して，その過程でATPを合成する反応を何というか。", a: "乳酸発酵" },
+            { num: 79, unit: "呼吸と発酵", q: "筋肉の細胞では，グリコーゲンを分解してグルコースとし，これを分解して乳酸をつくる過程でATPを合成する。この過程を何というか。", a: "解糖" },
+            { num: 80, unit: "呼吸と発酵", q: "酵母菌によるエタノールの生成が，酵母菌を培養する際の酸素濃度によって制御されることを何というか。", a: "パスツール効果" },
+
+            // --- 81〜110: 光合成・窒素同化 ---
+            { num: 81, unit: "光合成・窒素同化", q: "光合成において，光が直接関係する反応は，葉緑体の何という部分で行われるか。", a: "チラコイド" },
+            { num: 82, unit: "光合成・窒素同化", q: "光合成色素の光の波長と吸収率の関係を示した曲線を何というか。", a: "吸収スペクトル（曲線）" },
+            { num: 83, unit: "光合成・窒素同化", q: "光の波長と光合成速度との関係を示した曲線を何というか。", a: "作用スペクトル（曲線）" },
+            { num: 84, unit: "光合成・窒素同化", q: "チラコイド膜には，2つの電子伝達システムがある。このシステムを何というか。", a: "光化学系" },
+            { num: 85, unit: "光合成・窒素同化", q: "光化学系の反応中心にあるクロロフィルは光エネルギーによって活性化され，電子を放出する。この反応を何というか。", a: "光化学反応" },
+            { num: 86, unit: "光合成・窒素同化", q: "チラコイド内に濃縮されたH＋が濃度勾配に従ってストロマに流れ出るときのエネルギーを利用してATPが合成される。このADPのリン酸化を何というか。", a: "光リン酸化" },
+            { num: 87, unit: "光合成・窒素同化", q: "光合成における炭酸同化反応は，葉緑体のどこで行われるか。", a: "ストロマ" },
+            { num: 88, unit: "光合成・窒素同化", q: "ストロマで炭酸同化に利用するCO2を取り込むときにはたらく酵素は何か。", a: "ルビスコ" },
+            { num: 89, unit: "光合成・窒素同化", q: "ルビスコのはたらきで，C5化合物とCO2からつくられるC3化合物は何か。", a: "ホスホグリセリン酸（PGA）" },
+            { num: 90, unit: "光合成・窒素同化", q: "ストロマで行われる炭酸同化の回路反応は何と呼ばれるか。", a: "カルビン・ベンソン回路" },
+            { num: 91, unit: "光合成・窒素同化", q: "サトウキビやトウモロコシなどの植物は，CO2をC3化合物と結合させてC4化合物として取り込む。このような植物を何というか。", a: "C4植物" },
+            { num: 92, unit: "光合成・窒素同化", q: "C4植物が行うCO2をC4化合物として取り込む反応は，どの細胞で行われるか。", a: "葉肉細胞" },
+            { num: 93, unit: "光合成・窒素同化", q: "C4植物は，C4化合物を分解してCO2を取り出してカルビン・ベンソン回路で利用する。この回路反応が行われる細胞はどこか。", a: "維管束鞘細胞" },
+            { num: 94, unit: "光合成・窒素同化", q: "サボテンやベンケイソウなどのように乾燥や高温から身を守るために，気孔の開閉によって昼夜で炭酸固定の方法を変えている植物を何というか。", a: "CAM植物" },
+            { num: 95, unit: "光合成・窒素同化", q: "緑色植物とは異なる光合成を行う細菌をまとめて何というか。", a: "光合成細菌" },
+            { num: 96, unit: "光合成・窒素同化", q: "光合成細菌がもつクロロフィルを何というか。", a: "バクテリオクロロフィル" },
+            { num: 97, unit: "光合成・窒素同化", q: "緑色硫黄細菌や紅色硫黄細菌では，活性化したクロロフィルは水のかわりに何から電子を奪うか。", a: "硫化水素（H2S）" },
+            { num: 98, unit: "光合成・窒素同化", q: "原核生物のなかでも，緑色植物と同じタイプの光合成を行い，水の酸化分解により酸素を発生する生物は何か。", a: "シアノバクテリア" },
+            { num: 99, unit: "光合成・窒素同化", q: "無機物の酸化反応で放出されるエネルギーを用いて合成されたATPを利用して行う炭酸同化を何というか。", a: "化学合成" },
+            { num: 100, unit: "光合成・窒素同化", q: "化学合成を行う細菌を何というか。", a: "化学合成細菌" },
+            { num: 101, unit: "光合成・窒素同化", q: "亜硝酸菌の化学合成では，何を酸化してエネルギーを得ているか。", a: "アンモニア" },
+            { num: 102, unit: "光合成・窒素同化", q: "硝酸菌の化学合成では，何を酸化してエネルギーを得ているか。", a: "亜硝酸" },
+            { num: 103, unit: "光合成・窒素同化", q: "光合成では，電子受容体の方が電子供与体より還元力が強いので，電子を電子供与体から電子受容体へ伝達するのにエネルギーが必要である。このエネルギーとして何を利用しているか。", a: "光エネルギー" },
+            { num: 104, unit: "光合成・窒素同化", q: "生物が行うアミノ酸やヌクレオチドなどの有機窒素化合物を合成する反応を何というか。", a: "窒素同化" },
+            { num: 105, unit: "光合成・窒素同化", q: "植物体内に吸収された硝酸イオンは，何に変換されてからグルタミンの合成に利用されるか。", a: "アンモニウムイオン" },
+            { num: 106, unit: "光合成・窒素同化", q: "大気中のN2を無機窒素化合物（NH4＋）に還元して取り込む反応を何というか。", a: "窒素固定" },
+            { num: 107, unit: "光合成・窒素同化", q: "窒素固定の反応を行う細菌を何というか。", a: "窒素固定細菌" },
+            { num: 108, unit: "光合成・窒素同化", q: "窒素固定細菌の一種で，マメ科植物の根に共生する細菌は何か。", a: "根粒菌" },
+            { num: 109, unit: "光合成・窒素同化", q: "窒素固定を行うシアノバクテリアの例をあげよ。", a: "ネンジュモ（アナベナ）" },
+            { num: 110, unit: "光合成・窒素同化", q: "窒素固定に用いられるエネルギーは何か。", a: "ATP" },
+
+            // --- 582〜647: 生命の起源と生物の変遷 ---
+            { num: 582, unit: "生命の起源と生物の変遷", q: "生物が無生物から発生するという説を何というか。", a: "自然発生説" },
+            { num: 583, unit: "生命の起源と生物の変遷", q: "19世紀後半に262を否定した科学者はだれか。", a: "パスツール" },
+            { num: 584, unit: "生命の起源と生物の変遷", q: "1953年に，原始地球の大気を想定した混合ガスから有機物の合成に成功したのはだれか。", a: "ミラー" },
+            { num: 585, unit: "生命の起源と生物の変遷", q: "ミラーの実験で使用した混合ガスの成分を4つあげよ。", a: "メタン，アンモニア，水素，水蒸気" },
+            { num: 586, unit: "生命の起源と生物の変遷", q: "現在の海洋底で，メタンやアンモニア、水素などに近い成分が噴出しているところを何というか。", a: "熱水噴出孔" },
+            { num: 587, unit: "生命の起源と生物の変遷", q: "現在，原始大気の成分と考えられている成分を3つあげよ。", a: "二酸化炭素，窒素，水蒸気" },
+            { num: 588, unit: "生命の起源と生物の変遷", q: "生命が誕生する以前の有機物の生成過程を何というか。", a: "化学進化" },
+            { num: 589, unit: "生命の起源と生物の変遷", q: "現在の生物において，触媒反応によって代謝を担っている物質は何か。", a: "タンパク質（酵素）" },
+            { num: 590, unit: "生命の起源と生物の変遷", q: "現在の生物において，遺伝情報を担っている物質は何か。", a: "DNA" },
+            { num: 591, unit: "生命の起源と生物の変遷", q: "初期の生物において，代謝と遺伝情報の両方を担っていたと考えられる物質は何か。", a: "RNA" },
+            { num: 592, unit: "生命の起源と生物の変遷", q: "初期の生物で，選択的透過性をもつ膜が生命物質を取り囲むことによって形成されたものは何か。", a: "細胞" },
+            { num: 593, unit: "生命の起源と生物の変遷", q: "DNAの遺伝情報が，すべての生物でほぼ同じものが使われていることから，現在の生物の由来についてどのようなことが示唆されるか。", a: "現生の生物が共通の祖先に由来していること。" },
+            { num: 594, unit: "生命の起源と生物の変遷", q: "地球上で最初に出現した生物はどのような生物か。", a: "原核生物" },
+            { num: 595, unit: "生命の起源と生物の変遷", q: "約20～30億年前に繁栄した，光合成を行う原核生物を何というか。", a: "シアノバクテリア" },
+            { num: 596, unit: "生命の起源と生物の変遷", q: "シアノバクテリアの痕跡は層状構造をもった堆積岩として見つかる。それは何か。", a: "ストロマトライト" },
+            { num: 597, unit: "生命の起源と生物の変遷", q: "シアノバクテリアの増殖の結果，水中に放出された物質は何か。", a: "酸素" },
+            { num: 598, unit: "生命の起源と生物の変遷", q: "酸素が海水中の鉄分と反応して沈殿，堆積したものは，何の起源になったと考えられているか。", a: "鉄鉱層" },
+            { num: 599, unit: "生命の起源と生物の変遷", q: "酸素が放出されたことで，どのような生物が出現するようになったと考えられているか。", a: "呼吸をする生物" },
+            { num: 600, unit: "生命の起源と生物の変遷", q: "化石の証拠によると，真核生物が出現したのはいつごろか。", a: "約21億年前" },
+            { num: 601, unit: "生命の起源と生物の変遷", q: "原核生物に別の原核生物が細胞内共生して，ミトコンドリアや葉緑体ができたという説を何というか。", a: "共生説（細胞内共生説）" },
+            { num: 602, unit: "生命の起源と生物の変遷", q: "共生説では，どんな生物がミトコンドリアになったと考えられているか。", a: "好気性細菌" },
+            { num: 603, unit: "生命の起源と生物の変遷", q: "共生説では，どんな生物が葉緑体になったと考えられているか。", a: "シアノバクテリア" },
+            { num: 604, unit: "生命の起源と生物の変遷", q: "共生説の根拠となる，ミトコンドリアと葉緑体の共通点を2つあげよ。", a: "二重膜構造，独自のDNA" },
+            { num: 605, unit: "生命の起源と生物の変遷", q: "地質時代のうち，5億4千万年前以前の，化石があまり出現しない時代を何というか。", a: "先カンブリア時代" },
+            { num: 606, unit: "生命の起源と生物の変遷", q: "5億4千万年前以降は3つの代に分けられる。古い順にあげよ。", a: "古生代，中生代，新生代" },
+            { num: 607, unit: "生命の起源と生物の変遷", q: "地質時代のそれぞれの代の境界では，前後で出現する化石種が大幅に変化しているのは，何が起こったからと考えられているか。", a: "大量絶滅" },
+            { num: 608, unit: "生命の起源と生物の変遷", q: "特定の時代区分に出現し，その時代を特徴づける化石を何というか。", a: "示準化石" },
+            { num: 609, unit: "生命の起源と生物の変遷", q: "古生代の示準化石の例をあげよ。", a: "三葉虫" },
+            { num: 610, unit: "生命の起源と生物の変遷", q: "中生代の示準化石の例をあげよ。", a: "アンモナイト" },
+            { num: 611, unit: "生命の起源と生物の変遷", q: "新生代の示準化石の例をあげよ。", a: "哺乳類" },
+            { num: 612, unit: "生命の起源と生物の変遷", q: "サンゴなど，その生育環境を特徴づける化石を何というか。", a: "示相化石" },
+            { num: 613, unit: "生命の起源と生物の変遷", q: "最初の多細胞生物が現れたのは約何年前と考えられているか。", a: "約10億年前" },
+            { num: 614, unit: "生命の起源と生物の変遷", q: "オーストラリア南部で見つかった，先カンブリア時代末期の生物群を何というか。", a: "エディアカラ生物群" },
+            { num: 615, unit: "生命の起源と生物の変遷", q: "古生代カンブリア紀における，大形動物の急速な多様化を何というか。", a: "カンブリア大爆発" },
+            { num: 616, unit: "生命の起源と生物の変遷", q: "カナダのロッキー山脈で見つかった，カンブリア紀の動物群は何か。", a: "バージェス動物群" },
+            { num: 617, unit: "生命の起源と生物の変遷", q: "デボン紀や石炭紀に浅い海に多数生息していた棘皮動物のなかまは何か。", a: "ウミユリ" },
+            { num: 618, unit: "生命の起源と生物の変遷", q: "石炭紀，ペルム紀に浅い海に繁栄した大形有孔虫のなかまは何か。", a: "フズリナ類" },
+            { num: 619, unit: "生命の起源と生物の変遷", q: "古生代末の大量絶滅の原因は何であったと考えられているか。", a: "酸素濃度の低下" },
+            { num: 620, unit: "生命の起源と生物の変遷", q: "最初の脊椎動物である無顎類が現れたのはいつか。", a: "カンブリア紀末" },
+            { num: 621, unit: "生命の起源と生物の変遷", q: "軟骨魚類や硬骨魚類など，さまざまな魚類が進化したのはいつか。", a: "デボン紀" },
+            { num: 622, unit: "生命の起源と生物の変遷", q: "ひれ内部に太い骨が発達し，浅瀬の生活に適応していた魚類は何と何か。", a: "総鰭類と肺魚類" },
+            { num: 623, unit: "生命の起源と生物の変遷", q: "光合成生物が大量に放出した酸素が紫外線によって反応し，上空に形成されたものは何か。", a: "オゾン層" },
+            { num: 624, unit: "生命の起源と生物の変遷", q: "オゾン層が形成されたことによって生物の陸上進出が可能になったのは，オゾン層が何を吸収するからか。", a: "紫外線" },
+            { num: 625, unit: "生命の起源と生物の変遷", q: "古生代シルル紀に出現した，最も古い陸上植物を何というか。", a: "クックソニア" },
+            { num: 626, unit: "生命の起源と生物の変遷", q: "シダ植物にみられる，安定した水分供給と機械的強度をもたらす構造を何というか。", a: "維管束" },
+            { num: 627, unit: "生命の起源と生物の変遷", q: "シダ植物が巨大化し，森林を形成していたのはいつか。", a: "石炭紀" },
+            { num: 628, unit: "生命の起源と生物の変遷", q: "両生類が出現したのはいつか。", a: "デボン紀" },
+            { num: 629, unit: "生命の起源と生物の変遷", q: "最古の両生類として知られている生物は何か。", a: "イクチオステガ" },
+            { num: 630, unit: "生命の起源と生物の変遷", q: "陸上生活のためにイクチオステガが発達させていたものを3つあげよ。", a: "肺，四肢，肋骨" },
+            { num: 631, unit: "生命の起源と生物の変遷", q: "デボン紀後期に出現した最初の種子植物は何か。", a: "裸子植物" },
+            { num: 632, unit: "生命の起源と生物の変遷", q: "ハチュウ類が出現したのはいつか。", a: "石炭紀" },
+            { num: 633, unit: "生命の起源と生物の変遷", q: "中生代に繁栄したハチュウ類のうち，地上をすみかにしていたもの，水中をすみかにしていたもの，空中をすみかにしていたものをそれぞれ何というか。", a: "（地上，水中，空中の順に）恐竜，魚竜，翼竜" },
+            { num: 634, unit: "生命の起源と生物の変遷", q: "ハチュウ類で発達した，胚を包む膜を何というか。", a: "羊膜" },
+            { num: 635, unit: "生命の起源と生物の変遷", q: "中生代末期の大量絶滅の原因として，どんなことがあげられているか。", a: "巨大いん石の衝突" },
+            { num: 636, unit: "生命の起源と生物の変遷", q: "中生代中期に出現した，胚珠が子房で包み込まれた植物を何というか。", a: "被子植物" },
+            { num: 637, unit: "生命の起源と生物の変遷", q: "鳥類とハチュウ類の中間的な形質を示すジュラ紀の生物を何というか。", a: "始祖鳥" },
+            { num: 638, unit: "生命の起源と生物の変遷", q: "霊長類はどんな環境に適応した哺乳類か。", a: "樹上生活" },
+            { num: 639, unit: "生命の起源と生物の変遷", q: "現生の類人猿のうち，ヒトに最も近縁なのは何か。", a: "チンパンジー" },
+            { num: 640, unit: "生命の起源と生物の変遷", q: "類人猿とは異なり，直立二足歩行などの特徴がみられる方向へ進化し始めた動物を何というか。", a: "人類" },
+            { num: 641, unit: "生命の起源と生物の変遷", q: "約700万年前に出現したサヘラントロプスや，約420万年前に出現したアウストラロピテクスは，何と呼ばれる人類か。", a: "猿人" },
+            { num: 642, unit: "生命の起源と生物の変遷", q: "猿人の脳容量は，現生のヒトに比べるとどのくらいか。", a: "3分の1以下" },
+            { num: 643, unit: "生命の起源と生物の変遷", q: "約200万年前に出現した人類は何か。", a: "原人" },
+            { num: 644, unit: "生命の起源と生物の変遷", q: "約80万年前に出現した人類は何か。", a: "旧人" },
+            { num: 645, unit: "生命の起源と生物の変遷", q: "旧人のうち，約30万年前に出現し，ヨーロッパや中近東を中心に広がった集団は何と呼ばれるか。", a: "ホモ・ネアンデルタレンシス" },
+            { num: 646, unit: "生命の起源と生物の変遷", q: "現生のヒトの直接の祖先は，20万年前にどこにくらしていた集団であると考えられるか。", a: "アフリカ" },
+            { num: 647, unit: "生命の起源と生物の変遷", q: "人類の進化において，脳容量の拡大と直立二足歩行ではどちらが先か。", a: "直立二足歩行" },
+
+            // --- 648〜680: 進化のしくみ ---
+            { num: 648, unit: "進化のしくみ", q: "生物の形質が世代を経るにつれて変化することを何というか。", a: "進化" },
+            { num: 649, unit: "進化のしくみ", q: "形質の小さな変化など種が形成されないレベルの変化を何というか。", a: "小進化" },
+            { num: 650, unit: "進化のしくみ", q: "新しい種の形成以上の大きな変化が生じる変化を何というか。", a: "大進化" },
+            { num: 651, unit: "進化のしくみ", q: "同種個体間の形質にみられる違いを何というか。", a: "変異" },
+            { num: 652, unit: "進化のしくみ", q: "変異の中で，生息環境の違いによって生じるものを何というか。", a: "環境変異" },
+            { num: 653, unit: "進化のしくみ", q: "変異の中で，遺伝するものを何というか。", a: "遺伝的変異" },
+            { num: 654, unit: "進化のしくみ", q: "進化の材料といえるのは，環境変異と遺伝的変異のどちらか。", a: "遺伝的変異" },
+            { num: 655, unit: "進化のしくみ", q: "DNAの塩基配列の変化や染色体の数や構造の変化のことで，遺伝的変異を生み出す現象を何というか。", a: "突然変異" },
+            { num: 656, unit: "進化のしくみ", q: "減数分裂のときに相同染色体どうしでその一部が交差して入れ替わることを何というか。", a: "乗換え" },
+            { num: 657, unit: "進化のしくみ", q: "減数分裂のときに相同染色体がきちんと整列しなかったために，染色体上の配列に不均衡が生じることを何というか。", a: "不等交差" },
+            { num: 658, unit: "進化のしくみ", q: "不等交差によって同一ゲノム内で同じ遺伝子が2つになることを何というか。", a: "遺伝子重複" },
+            { num: 659, unit: "進化のしくみ", q: "ある地域に生息する同種の集団がもつ遺伝子全体を何というか。", a: "遺伝子プール" },
+            { num: 660, unit: "進化のしくみ", q: "遺伝子プールの中にあるそれぞれの対立遺伝子が含まれている割合のことを何というか。", a: "遺伝子頻度" },
+            { num: 661, unit: "進化のしくみ", q: "対立遺伝子Aとaがあり，Aが6個，aが4個ある集団において，Aの遺伝子頻度はいくつか。", a: "0.6" },
+            { num: 662, unit: "進化のしくみ", q: "集団がある程度大きく，任意交配が行われ，突然変異や自然選択が起こらず，個体の移出入がない集団では，対立遺伝子の遺伝子頻度は世代を経ても変化しない。この法則を何というか。", a: "ハーディ・ワインベルグの法則" },
+            { num: 663, unit: "進化のしくみ", q: "対立遺伝子の遺伝子頻度が世代を経ても変化しない状態を何というか。", a: "遺伝子平衡" },
+            { num: 664, unit: "進化のしくみ", q: "生存や繁殖に有利な遺伝子が集団中に広まったり，不利な遺伝子が消えていったりすることを何というか。", a: "自然選択" },
+            { num: 665, unit: "進化のしくみ", q: "ガラパゴスフィンチでは，干ばつによって餌となる果実の種類が変化したときに，自然選択によってどのような個体が多くなったか。", a: "くちばしの厚い個体" },
+            { num: 666, unit: "進化のしくみ", q: "生物が生存または繁殖に有利な形質を備えていることを何というか。", a: "適応" },
+            { num: 667, unit: "進化のしくみ", q: "自然選択によって346をもたらす進化を何というか。", a: "適応進化" },
+            { num: 668, unit: "進化のしくみ", q: "偶然による遺伝子頻度の変化を何というか。", a: "遺伝的浮動" },
+            { num: 669, unit: "進化のしくみ", q: "遺伝的浮動によって起こる，自然選択にかからないような変化を何というか。", a: "中立進化" },
+            { num: 670, unit: "進化のしくみ", q: "DNAの塩基配列などの変化は，自然選択に対して中立なものがほとんどであるという考え方を何というか。", a: "中立説" },
+            { num: 671, unit: "進化のしくみ", q: "DNAの塩基配列やタンパク質のアミノ酸配列の変化の度合いは，ある生物が共通祖先から分岐してからの時間を計る指標となる。これを何というか。", a: "分子時計" },
+            { num: 672, unit: "進化のしくみ", q: "生体で重要な機能を果たしている遺伝子は大きく変われないことを何というか。", a: "機能的制約" },
+            { num: 673, unit: "進化のしくみ", q: "代々交配可能な子孫をつくり続けることができる個体の集合で，ほかのそのような集団の個体とは繁殖できないものを何というか。", a: "生物学的種" },
+            { num: 674, unit: "進化のしくみ", q: "交配しても，代々生殖能力をもち続けることができないことを何というか。", a: "生殖的隔離" },
+            { num: 675, unit: "進化のしくみ", q: "地理的な障壁によって，ある生物集団が隔離されることを何というか。", a: "地理的隔離" },
+            { num: 676, unit: "進化のしくみ", q: "リンゴミバエは，どのような隔離によって種分化が起こりつつあるか。", a: "時間的な隔離" },
+            { num: 677, unit: "進化のしくみ", q: "パンコムギでは，どのような現象によって新しい種が形成されたか。", a: "染色体の倍数化" },
+            { num: 678, unit: "進化のしくみ", q: "ある単一の系統から分化して，さまざまな環境を利用する種へと多様化することを何というか。", a: "適応放散" },
+            { num: 679, unit: "進化のしくみ", q: "相互作用している複数種の生物が，互いに進化に影響を与えながら進化することを何というか。", a: "共進化" },
+            { num: 680, unit: "進化のしくみ", q: "共進化によって，ツバキシギゾウムシ（寄生者）の口吻の長さと，ヤブツバキ（宿主）の果皮の厚さはそれぞれどのように進化したか。", a: "口吻は長くなり，果皮は厚くなった。" },
+
+            // --- 681〜726: 系統と分類 ---
+            { num: 681, unit: "系統と分類", q: "地球上で生物が進化してきた道筋を何というか。", a: "系統" },
+            { num: 682, unit: "系統と分類", q: "系統を樹木状の形に描いたものを何というか。", a: "系統樹" },
+            { num: 683, unit: "系統と分類", q: "古くから生物の分類基準に用いられてきたのはどんなことか。", a: "形態" },
+            { num: 684, unit: "系統と分類", q: "形態やはたらきは異なるが，発生上，同じ起源をもつ関係を何というか。", a: "相同" },
+            { num: 685, unit: "系統と分類", q: "系統関係はないが，偶然や同じ機能を実現するために似た形態になっている関係を何というか。", a: "相似" },
+            { num: 686, unit: "系統と分類", q: "ホヤが脊椎動物に近縁であることは，どちらも発生過程である構造をもつ時期があることからわかる。その構造は何か。", a: "脊索" },
+            { num: 687, unit: "系統と分類", q: "さまざまな生物間の系統を精度よく推定するためには，何を比較するとよいか。", a: "DNAの塩基配列" },
+            { num: 688, unit: "系統と分類", q: "原核生物は，2つの群に分けられることがわかった。何と何か。", a: "バクテリアとアーキア" },
+            { num: 689, unit: "系統と分類", q: "バクテリアとアーキアの2つの群と真核生物は，生物の世界の何と呼ばれるか。", a: "3ドメイン" },
+            { num: 690, unit: "系統と分類", q: "バクテリアとアーキアの2つの群のうち，真核生物に近縁なのはどちらか。", a: "アーキア" },
+            { num: 691, unit: "系統と分類", q: "シアノバクテリア，硝酸菌，大腸菌，乳酸菌などは，どのドメインに分類されるか。", a: "バクテリア" },
+            { num: 692, unit: "系統と分類", q: "超好熱菌，メタン菌，高度好塩菌などの極限環境に生息する種を含むドメインはどれか。", a: "アーキア" },
+            { num: 693, unit: "系統と分類", q: "真核生物ドメインを4つに分けると，何があるか。", a: "原生生物，植物，動物，菌類" },
+            { num: 694, unit: "系統と分類", q: "真核生物ドメインのうち，菌類は動物と植物のどちらに近縁か。", a: "動物" },
+            { num: 695, unit: "系統と分類", q: "単細胞生物や簡単な体制の真核生物で，藻類やミドリムシ類，ゾウリムシや変形菌などの生物は，真核生物ドメインのうちのどれに属するか。", a: "原生生物" },
+            { num: 696, unit: "系統と分類", q: "藻類のうち，テングサは何類に分類されるか。", a: "紅藻類" },
+            { num: 697, unit: "系統と分類", q: "藻類のうち，アオサは何類に分類されるか。", a: "緑藻類" },
+            { num: 698, unit: "系統と分類", q: "植物を3つに分けると，種子植物とあと2つは何か。", a: "シダ植物，コケ植物" },
+            { num: 699, unit: "系統と分類", q: "植物以外で光合成を行う真核生物は，一般に何と呼ばれているか。", a: "藻類" },
+            { num: 700, unit: "系統と分類", q: "クロロフィルaとbをもつことや細胞分裂の特徴から，植物の祖先は何と考えられているか。", a: "シャジクモ藻類" },
+            { num: 701, unit: "系統と分類", q: "種子植物を2つに分けると，何と何か。", a: "裸子植物と被子植物" },
+            { num: 702, unit: "系統と分類", q: "裸子植物と被子植物のうち，イチョウ，ソテツなどを含むグループはどちらか。", a: "裸子植物" },
+            { num: 703, unit: "系統と分類", q: "体は菌糸からできており，多くは固着生活をし，ほかの生物の生産した有機物を分解して栄養分を得ている従属栄養生物を何というか。", a: "菌類" },
+            { num: 704, unit: "系統と分類", q: "菌類のうち，キノコと呼ばれる大形の子実体を形成するグループを何というか。", a: "担子菌類" },
+            { num: 705, unit: "系統と分類", q: "多細胞で，運動性のある従属栄養生物を何というか。", a: "動物" },
+            { num: 706, unit: "系統と分類", q: "動物と最も近縁な単細胞生物は何か。", a: "えり鞭毛虫類" },
+            { num: 707, unit: "系統と分類", q: "原口が口になる動物を何というか。", a: "旧口動物" },
+            { num: 708, unit: "系統と分類", q: "原口が口にならず，別の部位に新たな口が生じる動物を何というか。", a: "新口動物" },
+            { num: 709, unit: "系統と分類", q: "脊椎動物は旧口動物と新口動物のどちらか。", a: "新口動物" },
+            { num: 710, unit: "系統と分類", q: "脊椎動物のうち，四肢をもたず，鰓呼吸をし，心臓が1心房1心室であるものは何か。", a: "魚類" },
+            { num: 711, unit: "系統と分類", q: "脊椎動物のうち，幼生は水中生活で鰓呼吸をし，成体は四肢をもつものは何か。", a: "両生類" },
+            { num: 712, unit: "系統と分類", q: "脊椎動物のうち，四肢があり，卵殻のある卵を産み，心臓が2心房1心室であるものは何か。", a: "ハチュウ類" },
+            { num: 713, unit: "系統と分類", q: "カエル，トカゲ，イモリのうち，392に属するのはどれか。", a: "トカゲ" },
+            { num: 714, unit: "系統と分類", q: "脊椎動物のうち，前肢が翼になり，羽毛をもち，恒温動物で，心臓が2心房2心室であるなどの特徴をもつものは何か。", a: "鳥類" },
+            { num: 715, unit: "系統と分類", q: "脊椎動物のうち，体毛をもち，恒温動物で，心臓が2心房2心室，胎生で，乳による子育てをするなどの特徴をもつものは何か。", a: "哺乳類" },
+            { num: 716, unit: "系統と分類", q: "哺乳類のうち，カモノハシは何類と呼ばれるか。", a: "単孔類" },
+            { num: 717, unit: "系統と分類", q: "哺乳類のうち，カンガルーは何類と呼ばれるか。", a: "有袋類" },
+            { num: 718, unit: "系統と分類", q: "哺乳類のうち，組織が未分化なグループは何か。", a: "海綿動物" },
+            { num: 719, unit: "系統と分類", q: "クラゲ，イソギンチャク，ヒドラ，サンゴなどは何というグループに分類されるか。", a: "刺胞動物" },
+            { num: 720, unit: "系統と分類", q: "イカ，カタツムリなどは，何というグループに分類されるか。", a: "軟体動物" },
+            { num: 721, unit: "系統と分類", q: "プラナリア，サナダムシなどは，何というグループに分類されるか。", a: "扁形動物" },
+            { num: 722, unit: "系統と分類", q: "ゴカイ，ミミズなどは，何というグループに分類されるか。", a: "環形動物" },
+            { num: 723, unit: "系統と分類", q: "センチュウ，カイチュウなどは，何というグループに分類されるか。", a: "線形動物" },
+            { num: 724, unit: "系統と分類", q: "甲殻類，クモ類，昆虫類などは，何というグループに分類されるか。", a: "節足動物" },
+            { num: 725, unit: "系統と分類", q: "ヒトデ，ウニなどは，何というグループに分類されるか。", a: "棘皮動物" },
+            { num: 726, unit: "系統と分類", q: "ホヤ，ナメクジウオなどは，何というグループに分類されるか。", a: "原索動物" }
+        ];
+
+        // =========================================================================
+        // 状態管理 & 安全なストレージラッパー（学校制限下でもエラー落ちしない設計）
+        // =========================================================================
+        const STORAGE_KEY_PROGRESS = 'bio_quiz_progress_offline_v1';
+        const STORAGE_KEY_CUSTOM = 'bio_quiz_custom_offline_v1';
+
+        function safeGetItem(key) {
+            try {
+                return window.localStorage.getItem(key);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function safeSetItem(key, val) {
+            try {
+                window.localStorage.setItem(key, val);
+            } catch (e) {
+                // localStorageがブロックされている環境ではメモリ上のみで動作継続
+            }
+        }
+
+        let allQuestions = [];
+        let progressMap = {}; // { [num]: 'mastered' | 'review' }
+        let selectedUnits = new Set();
+
+        let currentSession = {
+            mode: 'flashcard',
+            queue: [],
+            currentIndex: 0,
+            correctItems: [],
+            wrongItems: [],
+            isRevealed: false,
+            quizAnswered: false
+        };
+
+        let isGlobalRedSheetOn = true;
+
+        // =========================================================================
+        // 初期化
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            initUnitFilters();
+            updateDashboardStats();
+            updateMatchedCount();
+            renderQuestionList();
+            setupKeyboardShortcuts();
+        });
+
+        function loadData() {
+            let custom = [];
+            const rawCustom = safeGetItem(STORAGE_KEY_CUSTOM);
+            if (rawCustom) {
+                try { custom = JSON.parse(rawCustom); } catch (e) {}
+            }
+            allQuestions = [...DEFAULT_QUESTIONS, ...custom];
+            document.getElementById('footer-total-count').textContent = allQuestions.length;
+
+            const rawProg = safeGetItem(STORAGE_KEY_PROGRESS);
+            if (rawProg) {
+                try { progressMap = JSON.parse(rawProg); } catch (e) { progressMap = {}; }
+            }
+        }
+
+        function saveProgress() {
+            safeSetItem(STORAGE_KEY_PROGRESS, JSON.stringify(progressMap));
+            updateDashboardStats();
+        }
+
+        // =========================================================================
+        // 単元フィルター & ダッシュボード更新
+        // =========================================================================
+        function getUniqueUnits() {
+            const units = [];
+            allQuestions.forEach(item => {
+                if (!units.includes(item.unit)) units.push(item.unit);
+            });
+            return units;
+        }
+
+        function initUnitFilters() {
+            const units = getUniqueUnits();
+            const grid = document.getElementById('unit-checkbox-grid');
+            const listSelect = document.getElementById('list-unit-select');
+
+            grid.innerHTML = '';
+            listSelect.innerHTML = `<option value="ALL">すべての単元（${allQuestions.length}問）</option>`;
+
+            units.forEach(unit => {
+                selectedUnits.add(unit);
+                const count = allQuestions.filter(q => q.unit === unit).length;
+
+                const label = document.createElement('label');
+                label.className = "unit-item-label";
+                label.innerHTML = `
+                    <input type="checkbox" value="${escapeHtml(unit)}" checked onchange="onUnitCheckboxChange(this)" class="unit-cb sr-only">
+                    <div class="unit-chip">
+                        <span class="unit-name">${escapeHtml(unit)}</span>
+                        <span class="unit-count-badge">${count}</span>
+                    </div>
+                `;
+                grid.appendChild(label);
+
+                const opt = document.createElement('option');
+                opt.value = unit;
+                opt.textContent = `${unit}（${count}問）`;
+                listSelect.appendChild(opt);
+            });
+        }
+
+        function onUnitCheckboxChange(cb) {
+            if (cb.checked) {
+                selectedUnits.add(cb.value);
+            } else {
+                selectedUnits.delete(cb.value);
+            }
+            updateMatchedCount();
+        }
+
+        function toggleAllUnits(selectAll) {
+            const checkboxes = document.querySelectorAll('.unit-cb');
+            selectedUnits.clear();
+            checkboxes.forEach(cb => {
+                cb.checked = selectAll;
+                if (selectAll) selectedUnits.add(cb.value);
+            });
+            updateMatchedCount();
+        }
+
+        function updateDashboardStats() {
+            const total = allQuestions.length;
+            let mastered = 0;
+            let review = 0;
+
+            allQuestions.forEach(q => {
+                const st = progressMap[q.num];
+                if (st === 'mastered') mastered++;
+                else if (st === 'review') review++;
+            });
+
+            const unseen = total - mastered - review;
+            const percent = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+            document.getElementById('stat-percent').textContent = `${percent}%`;
+            document.getElementById('stat-fraction').textContent = `${mastered} / ${total} 問 習得済`;
+            document.getElementById('count-mastered').textContent = mastered;
+            document.getElementById('count-review').textContent = review;
+            document.getElementById('count-unseen').textContent = unseen;
+
+            document.getElementById('bar-mastered').style.width = `${total > 0 ? (mastered / total) * 100 : 0}%`;
+            document.getElementById('bar-review').style.width = `${total > 0 ? (review / total) * 100 : 0}%`;
+        }
+
+        // =========================================================================
+        // 問題抽出
+        // =========================================================================
+        function getFilteredQuestions() {
+            const statusFilter = document.getElementById('filter-status').value;
+            const rangeStart = parseInt(document.getElementById('range-start').value, 10);
+            const rangeEnd = parseInt(document.getElementById('range-end').value, 10);
+
+            return allQuestions.filter(item => {
+                if (!selectedUnits.has(item.unit)) return false;
+                if (!isNaN(rangeStart) && item.num < rangeStart) return false;
+                if (!isNaN(rangeEnd) && item.num > rangeEnd) return false;
+
+                const st = progressMap[item.num] || 'unseen';
+                if (statusFilter === 'unmastered' && st === 'mastered') return false;
+                if (statusFilter === 'review' && st !== 'review') return false;
+                if (statusFilter === 'mastered' && st !== 'mastered') return false;
+
+                return true;
+            });
+        }
+
+        function updateMatchedCount() {
+            const matched = getFilteredQuestions();
+            const badge = document.getElementById('matched-badge');
+            const btn = document.getElementById('btn-start-session');
+            const warn = document.getElementById('start-warning');
+
+            badge.textContent = `${matched.length}問`;
+            if (matched.length === 0) {
+                btn.disabled = true;
+                warn.classList.remove('hidden');
+            } else {
+                btn.disabled = false;
+                warn.classList.add('hidden');
+            }
+        }
+
+        // =========================================================================
+        // 画面切替
+        // =========================================================================
+        function switchTab(tabName) {
+            ['home', 'study', 'result', 'list'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+            const navHome = document.getElementById('nav-home');
+            const navList = document.getElementById('nav-list');
+            if (tabName === 'list') {
+                navList.className = "nav-btn active";
+                navHome.className = "nav-btn inactive";
+                renderQuestionList();
+            } else {
+                navHome.className = "nav-btn active";
+                navList.className = "nav-btn inactive";
+                if (tabName === 'home') {
+                    updateDashboardStats();
+                    updateMatchedCount();
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 学習セッション制御
+        // =========================================================================
+        function startSession(customQueue = null) {
+            const queue = customQueue || getFilteredQuestions();
+            if (queue.length === 0) return;
+
+            const mode = document.querySelector('input[name="studyMode"]:checked').value;
+            const order = document.getElementById('filter-order').value;
+
+            let orderedQueue = [...queue];
+            if (order === 'random' && !customQueue) {
+                orderedQueue = shuffleArray(orderedQueue);
+            } else if (order === 'number') {
+                orderedQueue.sort((a, b) => a.num - b.num);
+            }
+
+            currentSession = {
+                mode,
+                queue: orderedQueue,
+                currentIndex: 0,
+                correctItems: [],
+                wrongItems: [],
+                isRevealed: false,
+                quizAnswered: false
+            };
+
+            switchTab('study');
+            renderCurrentQuestion();
+        }
+
+        function exitSession() {
+            switchTab('home');
+        }
+
+        function renderCurrentQuestion() {
+            const { mode, queue, currentIndex } = currentSession;
+            if (currentIndex >= queue.length) {
+                showSessionResult();
+                return;
+            }
+
+            const item = queue[currentIndex];
+            currentSession.isRevealed = false;
+            currentSession.quizAnswered = false;
+
+            const total = queue.length;
+            document.getElementById('study-progress-text').textContent = `${currentIndex + 1} / ${total}`;
+            document.getElementById('study-progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+            document.getElementById('study-unit-tag').textContent = item.unit;
+            document.getElementById('q-number-badge').textContent = `問 (${item.num})`;
+            document.getElementById('q-text').textContent = item.q;
+
+            const st = progressMap[item.num];
+            const stBadge = document.getElementById('q-status-badge');
+            if (st === 'mastered') {
+                stBadge.textContent = "覚えた (○)";
+                stBadge.className = "status-pill status-mastered";
+            } else if (st === 'review') {
+                stBadge.textContent = "まだ (×)";
+                stBadge.className = "status-pill status-review";
+            } else {
+                stBadge.textContent = "未学習";
+                stBadge.className = "status-pill status-unseen";
+            }
+
+            const card = document.getElementById('study-card-container');
+            card.classList.remove('animate-card');
+            void card.offsetWidth;
+            card.classList.add('animate-card');
+
+            if (mode === 'flashcard') {
+                document.getElementById('area-flashcard').classList.remove('hidden');
+                document.getElementById('area-quiz4').classList.add('hidden');
+                document.getElementById('fc-hidden-box').classList.remove('hidden');
+                document.getElementById('fc-revealed-box').classList.add('hidden');
+                document.getElementById('fc-answer-text').textContent = item.a;
+            } else {
+                document.getElementById('area-flashcard').classList.add('hidden');
+                document.getElementById('area-quiz4').classList.remove('hidden');
+                document.getElementById('quiz4-feedback').classList.add('hidden');
+                renderQuiz4Options(item);
+            }
+        }
+
+        function onQuestionTextClick() {
+            if (currentSession.mode === 'flashcard' && !currentSession.isRevealed) {
+                revealFlashcard();
+            }
+        }
+
+        function revealFlashcard() {
+            if (currentSession.isRevealed) return;
+            currentSession.isRevealed = true;
+            document.getElementById('fc-hidden-box').classList.add('hidden');
+            document.getElementById('fc-revealed-box').classList.remove('hidden');
+        }
+
+        function gradeFlashcard(result) {
+            const item = currentSession.queue[currentSession.currentIndex];
+            progressMap[item.num] = result;
+            saveProgress();
+
+            if (result === 'mastered') {
+                currentSession.correctItems.push(item);
+            } else {
+                currentSession.wrongItems.push(item);
+            }
+
+            currentSession.currentIndex++;
+            renderCurrentQuestion();
+        }
+
+        // =========================================================================
+        // 4択クイズロジック
+        // =========================================================================
+        function renderQuiz4Options(correctItem) {
+            const container = document.getElementById('quiz4-options');
+            container.innerHTML = '';
+
+            const sameUnitPool = allQuestions.filter(q => q.unit === correctItem.unit && q.a !== correctItem.a);
+            const otherPool = allQuestions.filter(q => q.unit !== correctItem.unit && q.a !== correctItem.a);
+
+            const distractors = [];
+            const usedAnswers = new Set([correctItem.a]);
+
+            const pickFrom = (pool) => {
+                const shuffled = shuffleArray([...pool]);
+                for (const cand of shuffled) {
+                    if (distractors.length >= 3) break;
+                    if (!usedAnswers.has(cand.a)) {
+                        usedAnswers.add(cand.a);
+                        distractors.push(cand.a);
+                    }
+                }
+            };
+
+            pickFrom(sameUnitPool);
+            if (distractors.length < 3) pickFrom(otherPool);
+
+            const choices = shuffleArray([correctItem.a, ...distractors]);
+            const labels = ['A', 'B', 'C', 'D'];
+
+            choices.forEach((choiceText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = "quiz-choice-btn";
+                btn.dataset.answer = choiceText;
+                btn.innerHTML = `
+                    <span class="choice-letter">${labels[idx]}</span>
+                    <span>${escapeHtml(choiceText)}</span>
+                `;
+                btn.onclick = () => handleQuiz4Select(btn, choiceText, correctItem);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleQuiz4Select(selectedBtn, chosenAnswer, correctItem) {
+            if (currentSession.quizAnswered) return;
+            currentSession.quizAnswered = true;
+
+            const isCorrect = (chosenAnswer === correctItem.a);
+            const allBtns = document.querySelectorAll('.quiz-choice-btn');
+
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                const ans = btn.dataset.answer;
+                if (ans === correctItem.a) {
+                    btn.classList.add('choice-correct');
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.classList.add('choice-wrong');
+                } else {
+                    btn.classList.add('choice-dimmed');
+                }
+            });
+
+            const banner = document.getElementById('quiz4-result-banner');
+            const msg = document.getElementById('quiz4-result-msg');
+            const autoStatus = document.getElementById('quiz4-auto-status');
+
+            if (isCorrect) {
+                progressMap[correctItem.num] = 'mastered';
+                currentSession.correctItems.push(correctItem);
+                banner.className = "quiz-banner banner-ok";
+                msg.textContent = "⭕ 正解！";
+                autoStatus.textContent = "記録：覚えた (○)";
+            } else {
+                progressMap[correctItem.num] = 'review';
+                currentSession.wrongItems.push(correctItem);
+                banner.className = "quiz-banner banner-ng";
+                msg.textContent = `❌ 不正解（正解：${correctItem.a}）`;
+                autoStatus.textContent = "記録：まだ (×)";
+            }
+
+            saveProgress();
+            document.getElementById('quiz4-feedback').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentSession.currentIndex++;
+            renderCurrentQuestion();
+        }
+
+        // =========================================================================
+        // リザルト画面
+        // =========================================================================
+        function showSessionResult() {
+            const total = currentSession.queue.length;
+            const correct = currentSession.correctItems.length;
+            const wrong = currentSession.wrongItems.length;
+            const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            document.getElementById('res-accuracy-text').textContent = `正答率：${acc}%（学習記録は端末に保存されました）`;
+            document.getElementById('res-total').textContent = total;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-wrong-btn-count').textContent = wrong;
+
+            const retryBtn = document.getElementById('btn-retry-wrong');
+            if (wrong === 0) {
+                retryBtn.classList.add('hidden');
+            } else {
+                retryBtn.classList.remove('hidden');
+            }
+
+            switchTab('result');
+        }
+
+        function retryWrongQuestions() {
+            if (currentSession.wrongItems.length === 0) return;
+            startSession(shuffleArray([...currentSession.wrongItems]));
+        }
+
+        // =========================================================================
+        // キーボードショートカット
+        // =========================================================================
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+                const studyVisible = !document.getElementById('view-study').classList.contains('hidden');
+                if (!studyVisible) return;
+
+                if (currentSession.mode === 'flashcard') {
+                    if (!currentSession.isRevealed && (e.code === 'Space' || e.code === 'Enter')) {
+                        e.preventDefault();
+                        revealFlashcard();
+                    } else if (currentSession.isRevealed) {
+                        if (e.key === '1' || e.code === 'ArrowLeft') {
+                            e.preventDefault();
+                            gradeFlashcard('review');
+                        } else if (e.key === '2' || e.code === 'ArrowRight') {
+                            e.preventDefault();
+                            gradeFlashcard('mastered');
+                        }
+                    }
+                } else if (currentSession.mode === 'quiz4') {
+                    if (currentSession.quizAnswered && (e.code === 'Space' || e.code === 'Enter')) {
+                        e.preventDefault();
+                        nextQuestion();
+                    }
+                }
+            });
+        }
+
+        // =========================================================================
+        // 一覧・赤シートモード
+        // =========================================================================
+        function toggleGlobalRedSheet() {
+            isGlobalRedSheetOn = !isGlobalRedSheetOn;
+            const btn = document.getElementById('btn-toggle-redsheet');
+            const label = document.getElementById('redsheet-btn-label');
+
+            if (isGlobalRedSheetOn) {
+                btn.className = "btn-redsheet on";
+                label.textContent = "赤シートモード：ON（答えを隠す）";
+            } else {
+                btn.className = "btn-redsheet off";
+                label.textContent = "赤シートモード：OFF（答えを表示）";
+            }
+            renderQuestionList();
+        }
+
+        function renderQuestionList() {
+            const keyword = document.getElementById('list-search-input').value.trim().toLowerCase();
+            const unitFilter = document.getElementById('list-unit-select').value;
+            const container = document.getElementById('question-list-container');
+
+            const filtered = allQuestions.filter(item => {
+                if (unitFilter !== 'ALL' && item.unit !== unitFilter) return false;
+                if (keyword) {
+                    const matchQ = item.q.toLowerCase().includes(keyword);
+                    const matchA = item.a.toLowerCase().includes(keyword);
+                    const matchNum = String(item.num) === keyword;
+                    if (!matchQ && !matchA && !matchNum) return false;
+                }
+                return true;
+            });
+
+            document.getElementById('list-count-info').textContent = `${filtered.length} 件を表示中`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="card" style="text-align:center; color:var(--slate-500); font-size:13px;">条件に一致する問題が見つかりませんでした。</div>`;
+                return;
+            }
+
+            const html = filtered.map(item => {
+                const st = progressMap[item.num];
+                let statusIcon = `<span class="q-list-st" style="background:var(--slate-100); color:var(--slate-500);">未</span>`;
+                if (st === 'mastered') statusIcon = `<span class="q-list-st" style="background:var(--emerald-100); color:var(--emerald-700);">○</span>`;
+                if (st === 'review') statusIcon = `<span class="q-list-st" style="background:var(--amber-100); color:var(--amber-700);">×</span>`;
+
+                const ansClass = isGlobalRedSheetOn ? 'red-sheet-hidden' : 'red-sheet-revealed';
+
+                return `
+                    <div class="q-list-item">
+                        <div style="flex-grow:1;">
+                            <div class="q-list-meta">
+                                <span class="q-list-num">(${item.num})</span>
+                                <span class="q-list-unit">${escapeHtml(item.unit)}</span>
+                                ${statusIcon}
+                            </div>
+                            <p class="q-list-q">${escapeHtml(item.q)}</p>
+                        </div>
+                        <div class="q-list-ans-wrap">
+                            <span onclick="toggleSingleAnswer(this)" class="red-sheet-chip ${ansClass}">
+                                ${escapeHtml(item.a)}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+        }
+
+        function toggleSingleAnswer(el) {
+            if (el.classList.contains('red-sheet-hidden')) {
+                el.classList.remove('red-sheet-hidden');
+                el.classList.add('red-sheet-revealed');
+            } else {
+                el.classList.remove('red-sheet-revealed');
+                el.classList.add('red-sheet-hidden');
+            }
+        }
+
+        // =========================================================================
+        // モーダル & 先生向け機能
+        // =========================================================================
+        function openResetModal() {
+            document.getElementById('modal-reset').classList.remove('hidden');
+        }
+        function closeResetModal() {
+            document.getElementById('modal-reset').classList.add('hidden');
+        }
+        function confirmResetProgress() {
+            progressMap = {};
+            saveProgress();
+            updateMatchedCount();
+            renderQuestionList();
+            closeResetModal();
+        }
+
+        function openTeacherModal() {
+            document.getElementById('teacher-import-msg').textContent = '';
+            document.getElementById('modal-teacher').classList.remove('hidden');
+        }
+        function closeTeacherModal() {
+            document.getElementById('modal-teacher').classList.add('hidden');
+        }
+
+        function exportData(format) {
+            let content = '';
+            let filename = '';
+            let mime = '';
+
+            if (format === 'json') {
+                content = JSON.stringify(allQuestions, null, 2);
+                filename = 'biology_questions.json';
+                mime = 'application/json';
+            } else {
+                const header = '番号,単元,問題,答え\n';
+                const rows = allQuestions.map(item =>
+                    `${item.num},"${item.unit.replace(/"/g, '""')}","${item.q.replace(/"/g, '""')}","${item.a.replace(/"/g, '""')}"`
+                ).join('\n');
+                content = '\uFEFF' + header + rows;
+                filename = 'biology_questions.csv';
+                mime = 'text/csv;charset=utf-8;';
+            }
+
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function importCustomQuestions() {
+            const raw = document.getElementById('teacher-import-text').value.trim();
+            const msgEl = document.getElementById('teacher-import-msg');
+            if (!raw) {
+                msgEl.textContent = "テキストを入力してください。";
+                msgEl.style.color = "var(--rose-600)";
+                return;
+            }
+
+            const lines = raw.split(/\r?\n/);
+            const added = [];
+            let nextNum = allQuestions.reduce((max, item) => Math.max(max, item.num), 0) + 1;
+
+            lines.forEach(line => {
+                if (!line.trim()) return;
+                const cols = line.includes('\t') ? line.split('\t') : line.split(',');
+                if (cols.length >= 4) {
+                    const num = parseInt(cols[0].replace(/[^\d]/g, ''), 10) || nextNum++;
+                    added.push({
+                        num,
+                        unit: cols[1].trim() || "追加問題",
+                        q: cols[2].trim(),
+                        a: cols[3].trim()
+                    });
+                } else if (cols.length >= 2) {
+                    const matchNum = cols[0].match(/^[（(](\d+)[)）]\s*(.+)$/);
+                    const num = matchNum ? parseInt(matchNum[1], 10) : nextNum++;
+                    const qText = matchNum ? matchNum[2].trim() : cols[0].trim();
+                    const aText = cols[1].replace(/^[（(]\d+[)）]\s*/, '').trim();
+                    if (qText && aText) {
+                        added.push({ num, unit: "追加問題", q: qText, a: aText });
+                    }
+                }
+            });
+
+            if (added.length === 0) {
+                msgEl.textContent = "有効な形式の行が見つかりませんでした。";
+                msgEl.style.color = "var(--rose-600)";
+                return;
+            }
+
+            let existingCustom = [];
+            const saved = safeGetItem(STORAGE_KEY_CUSTOM);
+            if (saved) {
+                try { existingCustom = JSON.parse(saved); } catch (e) {}
+            }
+
+            const updatedCustom = [...existingCustom, ...added];
+            safeSetItem(STORAGE_KEY_CUSTOM, JSON.stringify(updatedCustom));
+
+            loadData();
+            initUnitFilters();
+            updateDashboardStats();
+            updateMatchedCount();
+            renderQuestionList();
+
+            document.getElementById('teacher-import-text').value = '';
+            msgEl.textContent = `${added.length} 問を追加しました！`;
+            msgEl.style.color = "var(--emerald-700)";
+        }
+
+        // =========================================================================
+        // ユーティリティ
+        // =========================================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+    </script>
+</body>
+</html>
