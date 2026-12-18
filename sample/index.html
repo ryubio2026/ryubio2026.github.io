@@ -1279,6 +1279,221 @@
             font-family: monospace;
             resize: vertical;
         }
+
+        /* 出題方向スイッチ（通常 / 逆引き） */
+        .dir-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        @media (min-width: 640px) {
+            .dir-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .dir-card {
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 2px solid var(--slate-200);
+            background-color: var(--slate-50);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.15s;
+        }
+        .dir-card:hover {
+            background-color: #ffffff;
+        }
+        .mode-label input:checked + .dir-card {
+            border-color: var(--teal-600);
+            background-color: #f0fdfa;
+        }
+        .dir-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background-color: var(--slate-200);
+            color: var(--slate-700);
+            flex-shrink: 0;
+        }
+        .mode-label input:checked + .dir-card .dir-badge {
+            background-color: var(--teal-600);
+            color: #ffffff;
+        }
+        .dir-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--slate-800);
+        }
+        .dir-desc {
+            font-size: 11px;
+            color: var(--slate-500);
+        }
+        .reverse-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            background-color: #ccfbf1;
+            color: var(--teal-700);
+            border: 1px solid #99f6e4;
+        }
+        .reverse-prompt-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--teal-700);
+            background-color: #f0fdfa;
+            border: 1px solid #99f6e4;
+            padding: 2px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .question-text.is-reverse-term {
+            font-size: 22px;
+            color: var(--slate-900);
+        }
+        @media (min-width: 640px) {
+            .question-text.is-reverse-term {
+                font-size: 25px;
+            }
+        }
+        .answer-text.is-reverse-desc {
+            font-size: 16px;
+            font-weight: 700;
+            text-align: left;
+            line-height: 1.6;
+        }
+        @media (min-width: 640px) {
+            .answer-text.is-reverse-desc {
+                font-size: 18px;
+            }
+        }
+        .quiz-choice-btn.is-reverse-choice {
+            align-items: flex-start;
+            font-size: 13.5px;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+        .quiz-choice-btn.is-reverse-choice .choice-letter {
+            margin-top: 2px;
+        }
+        .list-toolbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-dir-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            background-color: var(--teal-600);
+            color: #ffffff;
+            transition: all 0.15s;
+        }
+        .btn-dir-toggle:hover {
+            background-color: var(--teal-700);
+        }
+        .red-sheet-q-hidden {
+            background-color: #ef4444;
+            color: transparent;
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            user-select: none;
+            display: inline-block;
+        }
+        .red-sheet-q-revealed {
+            background-color: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        /* 記録コード保存・復元バー */
+        .sync-bar {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--slate-200);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .sync-bar-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--slate-600);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sync-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .btn-sync-save {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            background-color: var(--emerald-600);
+            color: #ffffff;
+            transition: background 0.15s;
+        }
+        .btn-sync-save:hover {
+            background-color: var(--emerald-700);
+        }
+        .btn-sync-load {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            background-color: var(--slate-100);
+            color: var(--slate-700);
+            border: 1px solid var(--slate-300);
+            transition: background 0.15s;
+        }
+        .btn-sync-load:hover {
+            background-color: var(--slate-200);
+        }
+        .code-output-box {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid var(--emerald-300);
+            background-color: var(--emerald-50);
+            padding: 10px 12px;
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--emerald-900);
+            word-break: break-all;
+            resize: none;
+        }
+        .sync-msg {
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
     </style>
 </head>
 <body>
@@ -1339,6 +1554,18 @@
                     </div>
                     <button type="button" onclick="openResetModal()" class="reset-link">記録をリセット</button>
                 </div>
+
+                <div class="sync-bar">
+                    <span class="sync-bar-label">Googleサイト用：記録の引き継ぎ</span>
+                    <div class="sync-btn-group">
+                        <button type="button" onclick="openSaveCodeModal()" class="btn-sync-save">
+                            記録を保存（コードをコピー）
+                        </button>
+                        <button type="button" onclick="openLoadCodeModal()" class="btn-sync-load">
+                            前回の記録を読み込む
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <!-- 出題設定カード -->
@@ -1378,6 +1605,30 @@
                                 <div>
                                     <div class="mode-title">4択クイズ演習</div>
                                     <p class="mode-desc">自動生成された4つの選択肢からタップで回答・即時正誤判定</p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="dir-grid">
+                        <label class="mode-label">
+                            <input type="radio" name="studyDirection" value="normal" class="sr-only" checked>
+                            <div class="dir-card">
+                                <span class="dir-badge">通常</span>
+                                <div>
+                                    <div class="dir-title">問題文 → 用語・答え</div>
+                                    <div class="dir-desc">説明文を読んで用語を答える標準形式</div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="mode-label">
+                            <input type="radio" name="studyDirection" value="reverse" class="sr-only">
+                            <div class="dir-card">
+                                <span class="dir-badge">逆引き</span>
+                                <div>
+                                    <div class="dir-title">用語・答え → 問題文（説明）</div>
+                                    <div class="dir-desc">用語を見て意味・はたらきを答える応用形式</div>
                                 </div>
                             </div>
                         </label>
@@ -1467,10 +1718,14 @@
                     <div class="q-header-row">
                         <div class="q-badges-left">
                             <span id="q-number-badge" class="q-num-badge">問 (1)</span>
+                            <span id="q-direction-badge" class="reverse-tag hidden">逆引き（用語 → 説明）</span>
                         </div>
                         <span id="q-status-badge" class="status-pill status-unseen">未学習</span>
                     </div>
 
+                    <div id="q-reverse-hint" class="hidden">
+                        <span class="reverse-prompt-label">【用語】この用語の説明・問いは？</span>
+                    </div>
                     <p id="q-text" onclick="onQuestionTextClick()" class="question-text">
                         問題文がここに表示されます。
                     </p>
@@ -1555,6 +1810,9 @@
                     <button type="button" id="btn-retry-wrong" onclick="retryWrongQuestions()" class="btn-amber">
                         間違えた問題だけ復習する（<span id="res-wrong-btn-count">0</span>問）
                     </button>
+                    <button type="button" onclick="openSaveCodeModal()" class="btn-sync-save" style="padding:14px 20px; border-radius:14px; font-size:14px; justify-content:center;">
+                        記録を保存（コード発行）
+                    </button>
                     <button type="button" onclick="switchTab('home')" class="btn-dark">
                         設定画面に戻る
                     </button>
@@ -1567,13 +1825,18 @@
             <div class="card">
                 <div class="list-toolbar">
                     <h2 class="list-title">全問題一覧・赤シート復習</h2>
-                    <button type="button" id="btn-toggle-redsheet" onclick="toggleGlobalRedSheet()" class="btn-redsheet on">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                            <circle cx="12" cy="12" r="3"></circle>
-                        </svg>
-                        <span id="redsheet-btn-label">赤シートモード：ON（答えを隠す）</span>
-                    </button>
+                    <div class="list-toolbar-actions">
+                        <button type="button" id="btn-toggle-list-dir" onclick="toggleListDirection()" class="btn-dir-toggle">
+                            <span id="list-dir-label">方向：通常（答えを隠す）</span>
+                        </button>
+                        <button type="button" id="btn-toggle-redsheet" onclick="toggleGlobalRedSheet()" class="btn-redsheet on">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <span id="redsheet-btn-label">赤シート：ON</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="list-search-row">
@@ -1614,6 +1877,43 @@
             <div style="display:flex; justify-content:flex-end; gap:8px;">
                 <button type="button" onclick="closeResetModal()" class="btn-modal-cancel">キャンセル</button>
                 <button type="button" onclick="confirmResetProgress()" class="btn-modal-danger">リセットする</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== モーダル：記録コードの保存 ==================== -->
+    <div id="modal-save-code" class="hidden modal-backdrop">
+        <div class="modal-box stack-md animate-card">
+            <h3 style="font-size:17px; font-weight:700;">記録を保存（引き継ぎコード）</h3>
+            <p style="font-size:12.5px; color:var(--slate-600); line-height:1.55;">
+                以下のコードをコピーして、Googleドキュメントやメモ帳に保存してください。次回開いたときに「前回の記録を読み込む」から貼り付けると、今の状態から再開できます。
+            </p>
+            <div>
+                <textarea id="save-code-output" rows="4" readonly class="code-output-box" onclick="this.select()"></textarea>
+                <div id="save-code-msg" class="sync-msg" style="color:var(--emerald-700);"></div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" onclick="closeSaveCodeModal()" class="btn-modal-cancel">閉じる</button>
+                <button type="button" onclick="copySaveCode()" class="btn-modal-green">コードをコピー</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== モーダル：記録コードの読み込み ==================== -->
+    <div id="modal-load-code" class="hidden modal-backdrop">
+        <div class="modal-box stack-md animate-card">
+            <h3 style="font-size:17px; font-weight:700;">前回の記録を読み込む</h3>
+            <p style="font-size:12.5px; color:var(--slate-600); line-height:1.55;">
+                メモ帳やGoogleドキュメントに控えておいた「引き継ぎコード（BIO1:...）」を貼り付けて、「復元する」を押してください。
+            </p>
+            <div>
+                <textarea id="load-code-input" rows="4" placeholder="ここに引き継ぎコードを貼り付け（例：BIO1:...）" class="textarea-code"></textarea>
+                <div id="load-code-msg" class="sync-msg"></div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" onclick="closeLoadCodeModal()" class="btn-modal-cancel">キャンセル</button>
+                <button type="button" onclick="applyLoadCode()" class="btn-modal-green">復元する</button>
             </div>
         </div>
     </div>
@@ -1791,7 +2091,7 @@
 
             // --- 582〜647: 生命の起源と生物の変遷 ---
             { num: 582, unit: "生命の起源と生物の変遷", q: "生物が無生物から発生するという説を何というか。", a: "自然発生説" },
-            { num: 583, unit: "生命の起源と生物の変遷", q: "19世紀後半に262を否定した科学者はだれか。", a: "パスツール" },
+            { num: 583, unit: "生命の起源と生物の変遷", q: "19世紀後半に自然発生説を否定した科学者はだれか。", a: "パスツール" },
             { num: 584, unit: "生命の起源と生物の変遷", q: "1953年に，原始地球の大気を想定した混合ガスから有機物の合成に成功したのはだれか。", a: "ミラー" },
             { num: 585, unit: "生命の起源と生物の変遷", q: "ミラーの実験で使用した混合ガスの成分を4つあげよ。", a: "メタン，アンモニア，水素，水蒸気" },
             { num: 586, unit: "生命の起源と生物の変遷", q: "現在の海洋底で，メタンやアンモニア、水素などに近い成分が噴出しているところを何というか。", a: "熱水噴出孔" },
@@ -1877,7 +2177,7 @@
             { num: 664, unit: "進化のしくみ", q: "生存や繁殖に有利な遺伝子が集団中に広まったり，不利な遺伝子が消えていったりすることを何というか。", a: "自然選択" },
             { num: 665, unit: "進化のしくみ", q: "ガラパゴスフィンチでは，干ばつによって餌となる果実の種類が変化したときに，自然選択によってどのような個体が多くなったか。", a: "くちばしの厚い個体" },
             { num: 666, unit: "進化のしくみ", q: "生物が生存または繁殖に有利な形質を備えていることを何というか。", a: "適応" },
-            { num: 667, unit: "進化のしくみ", q: "自然選択によって346をもたらす進化を何というか。", a: "適応進化" },
+            { num: 667, unit: "進化のしくみ", q: "自然選択によって適応をもたらす進化を何というか。", a: "適応進化" },
             { num: 668, unit: "進化のしくみ", q: "偶然による遺伝子頻度の変化を何というか。", a: "遺伝的浮動" },
             { num: 669, unit: "進化のしくみ", q: "遺伝的浮動によって起こる，自然選択にかからないような変化を何というか。", a: "中立進化" },
             { num: 670, unit: "進化のしくみ", q: "DNAの塩基配列などの変化は，自然選択に対して中立なものがほとんどであるという考え方を何というか。", a: "中立説" },
@@ -1925,7 +2225,7 @@
             { num: 710, unit: "系統と分類", q: "脊椎動物のうち，四肢をもたず，鰓呼吸をし，心臓が1心房1心室であるものは何か。", a: "魚類" },
             { num: 711, unit: "系統と分類", q: "脊椎動物のうち，幼生は水中生活で鰓呼吸をし，成体は四肢をもつものは何か。", a: "両生類" },
             { num: 712, unit: "系統と分類", q: "脊椎動物のうち，四肢があり，卵殻のある卵を産み，心臓が2心房1心室であるものは何か。", a: "ハチュウ類" },
-            { num: 713, unit: "系統と分類", q: "カエル，トカゲ，イモリのうち，392に属するのはどれか。", a: "トカゲ" },
+            { num: 713, unit: "系統と分類", q: "カエル，トカゲ，イモリのうち，爬虫類に属するのはどれか。", a: "トカゲ" },
             { num: 714, unit: "系統と分類", q: "脊椎動物のうち，前肢が翼になり，羽毛をもち，恒温動物で，心臓が2心房2心室であるなどの特徴をもつものは何か。", a: "鳥類" },
             { num: 715, unit: "系統と分類", q: "脊椎動物のうち，体毛をもち，恒温動物で，心臓が2心房2心室，胎生で，乳による子育てをするなどの特徴をもつものは何か。", a: "哺乳類" },
             { num: 716, unit: "系統と分類", q: "哺乳類のうち，カモノハシは何類と呼ばれるか。", a: "単孔類" },
@@ -1969,6 +2269,7 @@
 
         let currentSession = {
             mode: 'flashcard',
+            direction: 'normal',
             queue: [],
             currentIndex: 0,
             correctItems: [],
@@ -1978,6 +2279,7 @@
         };
 
         let isGlobalRedSheetOn = true;
+        let listRedSheetDirection = 'normal'; // 'normal' (hide a) | 'reverse' (hide q)
 
         // =========================================================================
         // 初期化
@@ -2167,6 +2469,9 @@
             if (queue.length === 0) return;
 
             const mode = document.querySelector('input[name="studyMode"]:checked').value;
+            const direction = customQueue
+                ? currentSession.direction
+                : document.querySelector('input[name="studyDirection"]:checked').value;
             const order = document.getElementById('filter-order').value;
 
             let orderedQueue = [...queue];
@@ -2178,6 +2483,7 @@
 
             currentSession = {
                 mode,
+                direction,
                 queue: orderedQueue,
                 currentIndex: 0,
                 correctItems: [],
@@ -2195,13 +2501,14 @@
         }
 
         function renderCurrentQuestion() {
-            const { mode, queue, currentIndex } = currentSession;
+            const { mode, direction, queue, currentIndex } = currentSession;
             if (currentIndex >= queue.length) {
                 showSessionResult();
                 return;
             }
 
             const item = queue[currentIndex];
+            const isReverse = (direction === 'reverse');
             currentSession.isRevealed = false;
             currentSession.quizAnswered = false;
 
@@ -2211,7 +2518,22 @@
 
             document.getElementById('study-unit-tag').textContent = item.unit;
             document.getElementById('q-number-badge').textContent = `問 (${item.num})`;
-            document.getElementById('q-text').textContent = item.q;
+
+            const dirBadge = document.getElementById('q-direction-badge');
+            const revHint = document.getElementById('q-reverse-hint');
+            const qTextEl = document.getElementById('q-text');
+
+            if (isReverse) {
+                dirBadge.classList.remove('hidden');
+                revHint.classList.remove('hidden');
+                qTextEl.textContent = item.a;
+                qTextEl.className = "question-text is-reverse-term";
+            } else {
+                dirBadge.classList.add('hidden');
+                revHint.classList.add('hidden');
+                qTextEl.textContent = item.q;
+                qTextEl.className = "question-text";
+            }
 
             const st = progressMap[item.num];
             const stBadge = document.getElementById('q-status-badge');
@@ -2236,7 +2558,10 @@
                 document.getElementById('area-quiz4').classList.add('hidden');
                 document.getElementById('fc-hidden-box').classList.remove('hidden');
                 document.getElementById('fc-revealed-box').classList.add('hidden');
-                document.getElementById('fc-answer-text').textContent = item.a;
+
+                const ansEl = document.getElementById('fc-answer-text');
+                ansEl.textContent = isReverse ? item.q : item.a;
+                ansEl.className = isReverse ? "answer-text is-reverse-desc" : "answer-text";
             } else {
                 document.getElementById('area-flashcard').classList.add('hidden');
                 document.getElementById('area-quiz4').classList.remove('hidden');
@@ -2280,19 +2605,24 @@
             const container = document.getElementById('quiz4-options');
             container.innerHTML = '';
 
-            const sameUnitPool = allQuestions.filter(q => q.unit === correctItem.unit && q.a !== correctItem.a);
-            const otherPool = allQuestions.filter(q => q.unit !== correctItem.unit && q.a !== correctItem.a);
+            const isReverse = (currentSession.direction === 'reverse');
+            const field = isReverse ? 'q' : 'a';
+            const correctText = correctItem[field];
+
+            const sameUnitPool = allQuestions.filter(q => q.unit === correctItem.unit && q[field] !== correctText);
+            const otherPool = allQuestions.filter(q => q.unit !== correctItem.unit && q[field] !== correctText);
 
             const distractors = [];
-            const usedAnswers = new Set([correctItem.a]);
+            const usedAnswers = new Set([correctText]);
 
             const pickFrom = (pool) => {
                 const shuffled = shuffleArray([...pool]);
                 for (const cand of shuffled) {
                     if (distractors.length >= 3) break;
-                    if (!usedAnswers.has(cand.a)) {
-                        usedAnswers.add(cand.a);
-                        distractors.push(cand.a);
+                    const val = cand[field];
+                    if (!usedAnswers.has(val)) {
+                        usedAnswers.add(val);
+                        distractors.push(val);
                     }
                 }
             };
@@ -2300,13 +2630,13 @@
             pickFrom(sameUnitPool);
             if (distractors.length < 3) pickFrom(otherPool);
 
-            const choices = shuffleArray([correctItem.a, ...distractors]);
+            const choices = shuffleArray([correctText, ...distractors]);
             const labels = ['A', 'B', 'C', 'D'];
 
             choices.forEach((choiceText, idx) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = "quiz-choice-btn";
+                btn.className = isReverse ? "quiz-choice-btn is-reverse-choice" : "quiz-choice-btn";
                 btn.dataset.answer = choiceText;
                 btn.innerHTML = `
                     <span class="choice-letter">${labels[idx]}</span>
@@ -2321,13 +2651,15 @@
             if (currentSession.quizAnswered) return;
             currentSession.quizAnswered = true;
 
-            const isCorrect = (chosenAnswer === correctItem.a);
+            const isReverse = (currentSession.direction === 'reverse');
+            const correctText = isReverse ? correctItem.q : correctItem.a;
+            const isCorrect = (chosenAnswer === correctText);
             const allBtns = document.querySelectorAll('.quiz-choice-btn');
 
             allBtns.forEach(btn => {
                 btn.disabled = true;
                 const ans = btn.dataset.answer;
-                if (ans === correctItem.a) {
+                if (ans === correctText) {
                     btn.classList.add('choice-correct');
                 } else if (btn === selectedBtn && !isCorrect) {
                     btn.classList.add('choice-wrong');
@@ -2350,7 +2682,7 @@
                 progressMap[correctItem.num] = 'review';
                 currentSession.wrongItems.push(correctItem);
                 banner.className = "quiz-banner banner-ng";
-                msg.textContent = `❌ 不正解（正解：${correctItem.a}）`;
+                msg.textContent = `❌ 不正解（正解：${correctText}）`;
                 autoStatus.textContent = "記録：まだ (×)";
             }
 
@@ -2427,6 +2759,17 @@
         // =========================================================================
         // 一覧・赤シートモード
         // =========================================================================
+        function toggleListDirection() {
+            listRedSheetDirection = (listRedSheetDirection === 'normal') ? 'reverse' : 'normal';
+            const label = document.getElementById('list-dir-label');
+            if (listRedSheetDirection === 'normal') {
+                label.textContent = "方向：通常（答えを隠す）";
+            } else {
+                label.textContent = "方向：逆引き（問題文を隠す）";
+            }
+            renderQuestionList();
+        }
+
         function toggleGlobalRedSheet() {
             isGlobalRedSheetOn = !isGlobalRedSheetOn;
             const btn = document.getElementById('btn-toggle-redsheet');
@@ -2434,10 +2777,10 @@
 
             if (isGlobalRedSheetOn) {
                 btn.className = "btn-redsheet on";
-                label.textContent = "赤シートモード：ON（答えを隠す）";
+                label.textContent = "赤シート：ON";
             } else {
                 btn.className = "btn-redsheet off";
-                label.textContent = "赤シートモード：OFF（答えを表示）";
+                label.textContent = "赤シート：OFF";
             }
             renderQuestionList();
         }
@@ -2446,6 +2789,7 @@
             const keyword = document.getElementById('list-search-input').value.trim().toLowerCase();
             const unitFilter = document.getElementById('list-unit-select').value;
             const container = document.getElementById('question-list-container');
+            const isReverseList = (listRedSheetDirection === 'reverse');
 
             const filtered = allQuestions.filter(item => {
                 if (unitFilter !== 'ALL' && item.unit !== unitFilter) return false;
@@ -2471,25 +2815,45 @@
                 if (st === 'mastered') statusIcon = `<span class="q-list-st" style="background:var(--emerald-100); color:var(--emerald-700);">○</span>`;
                 if (st === 'review') statusIcon = `<span class="q-list-st" style="background:var(--amber-100); color:var(--amber-700);">×</span>`;
 
-                const ansClass = isGlobalRedSheetOn ? 'red-sheet-hidden' : 'red-sheet-revealed';
-
-                return `
-                    <div class="q-list-item">
-                        <div style="flex-grow:1;">
-                            <div class="q-list-meta">
-                                <span class="q-list-num">(${item.num})</span>
-                                <span class="q-list-unit">${escapeHtml(item.unit)}</span>
-                                ${statusIcon}
+                if (!isReverseList) {
+                    const ansClass = isGlobalRedSheetOn ? 'red-sheet-hidden' : 'red-sheet-revealed';
+                    return `
+                        <div class="q-list-item">
+                            <div style="flex-grow:1;">
+                                <div class="q-list-meta">
+                                    <span class="q-list-num">(${item.num})</span>
+                                    <span class="q-list-unit">${escapeHtml(item.unit)}</span>
+                                    ${statusIcon}
+                                </div>
+                                <p class="q-list-q">${escapeHtml(item.q)}</p>
                             </div>
-                            <p class="q-list-q">${escapeHtml(item.q)}</p>
+                            <div class="q-list-ans-wrap">
+                                <span onclick="toggleSingleAnswer(this)" class="red-sheet-chip ${ansClass}">
+                                    ${escapeHtml(item.a)}
+                                </span>
+                            </div>
                         </div>
-                        <div class="q-list-ans-wrap">
-                            <span onclick="toggleSingleAnswer(this)" class="red-sheet-chip ${ansClass}">
-                                ${escapeHtml(item.a)}
-                            </span>
+                    `;
+                } else {
+                    const qClass = isGlobalRedSheetOn ? 'red-sheet-q-hidden' : 'red-sheet-q-revealed';
+                    return `
+                        <div class="q-list-item">
+                            <div style="flex-grow:1;">
+                                <div class="q-list-meta">
+                                    <span class="q-list-num">(${item.num})</span>
+                                    <span class="q-list-unit">${escapeHtml(item.unit)}</span>
+                                    ${statusIcon}
+                                    <strong style="font-size:14px; color:var(--teal-700); margin-left:4px;">${escapeHtml(item.a)}</strong>
+                                </div>
+                                <div style="margin-top:4px;">
+                                    <span onclick="toggleSingleQuestion(this)" class="q-list-q ${qClass}">
+                                        ${escapeHtml(item.q)}
+                                    </span>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                `;
+                    `;
+                }
             }).join('');
 
             container.innerHTML = html;
@@ -2502,6 +2866,16 @@
             } else {
                 el.classList.remove('red-sheet-revealed');
                 el.classList.add('red-sheet-hidden');
+            }
+        }
+
+        function toggleSingleQuestion(el) {
+            if (el.classList.contains('red-sheet-q-hidden')) {
+                el.classList.remove('red-sheet-q-hidden');
+                el.classList.add('red-sheet-q-revealed');
+            } else {
+                el.classList.remove('red-sheet-q-revealed');
+                el.classList.add('red-sheet-q-hidden');
             }
         }
 
@@ -2621,6 +2995,119 @@
             msgEl.style.color = "var(--emerald-700)";
         }
 
+
+        // =========================================================================
+        // Googleサイト用：記録の引き継ぎコード（生成・コピー・復元）
+        // =========================================================================
+        function generateProgressCode() {
+            const mastered = [];
+            const review = [];
+            for (const [numStr, status] of Object.entries(progressMap)) {
+                const n = parseInt(numStr, 10);
+                if (isNaN(n)) continue;
+                if (status === 'mastered') mastered.push(n);
+                else if (status === 'review') review.push(n);
+            }
+            mastered.sort((a, b) => a - b);
+            review.sort((a, b) => a - b);
+            const payload = JSON.stringify({ m: mastered, r: review });
+            const encoded = btoa(payload).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            return `BIO1:${encoded}`;
+        }
+
+        function openSaveCodeModal() {
+            const code = generateProgressCode();
+            const out = document.getElementById('save-code-output');
+            const msg = document.getElementById('save-code-msg');
+            out.value = code;
+            const totalRecorded = Object.keys(progressMap).length;
+            msg.textContent = totalRecorded > 0
+                ? `現在の記録（${totalRecorded}問分）からコードを作成しました。`
+                : 'まだ記録がありません（演習後に保存すると反映されます）。';
+            msg.style.color = 'var(--emerald-700)';
+            document.getElementById('modal-save-code').classList.remove('hidden');
+            setTimeout(() => { out.focus(); out.select(); }, 50);
+        }
+
+        function closeSaveCodeModal() {
+            document.getElementById('modal-save-code').classList.add('hidden');
+        }
+
+        function copySaveCode() {
+            const out = document.getElementById('save-code-output');
+            const msg = document.getElementById('save-code-msg');
+            out.select();
+            out.setSelectionRange(0, 99999);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(out.value).then(() => {
+                    msg.textContent = 'コピーしました！メモ帳やGoogleドキュメントに貼り付けて保管してください。';
+                    msg.style.color = 'var(--emerald-700)';
+                }).catch(() => {
+                    document.execCommand('copy');
+                    msg.textContent = 'コピーしました！メモ帳やGoogleドキュメントに貼り付けて保管してください。';
+                    msg.style.color = 'var(--emerald-700)';
+                });
+            } else {
+                try {
+                    document.execCommand('copy');
+                    msg.textContent = 'コピーしました！メモ帳やGoogleドキュメントに貼り付けて保管してください。';
+                    msg.style.color = 'var(--emerald-700)';
+                } catch (e) {
+                    msg.textContent = '自動コピーに失敗しました。枠内を長押し／右クリックしてコピーしてください。';
+                    msg.style.color = 'var(--amber-700)';
+                }
+            }
+        }
+
+        function openLoadCodeModal() {
+            document.getElementById('load-code-input').value = '';
+            document.getElementById('load-code-msg').textContent = '';
+            document.getElementById('modal-load-code').classList.remove('hidden');
+            setTimeout(() => { document.getElementById('load-code-input').focus(); }, 50);
+        }
+
+        function closeLoadCodeModal() {
+            document.getElementById('modal-load-code').classList.add('hidden');
+        }
+
+        function applyLoadCode() {
+            const raw = document.getElementById('load-code-input').value.trim();
+            const msg = document.getElementById('load-code-msg');
+            if (!raw) {
+                msg.textContent = '引き継ぎコードを貼り付けてください。';
+                msg.style.color = 'var(--rose-600)';
+                return;
+            }
+            if (!raw.startsWith('BIO1:')) {
+                msg.textContent = '形式が正しくありません。「BIO1:」から始まるコードを貼り付けてください。';
+                msg.style.color = 'var(--rose-600)';
+                return;
+            }
+            try {
+                let b64 = raw.slice(5).trim().replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4 !== 0) b64 += '=';
+                const data = JSON.parse(atob(b64));
+                const nextMap = {};
+                let count = 0;
+                if (Array.isArray(data.m)) {
+                    data.m.forEach(n => { nextMap[n] = 'mastered'; count++; });
+                }
+                if (Array.isArray(data.r)) {
+                    data.r.forEach(n => { nextMap[n] = 'review'; count++; });
+                }
+                progressMap = nextMap;
+                saveProgress();
+                updateMatchedCount();
+                renderQuestionList();
+                msg.textContent = `記録を復元しました！（合計 ${count}問分）`;
+                msg.style.color = 'var(--emerald-700)';
+                setTimeout(() => { closeLoadCodeModal(); }, 900);
+            } catch (e) {
+                msg.textContent = 'コードを読み込めませんでした。途中で切れていないか確認してください。';
+                msg.style.color = 'var(--rose-600)';
+            }
+        }
+
         // =========================================================================
         // ユーティリティ
         // =========================================================================
@@ -2641,6 +3128,161 @@
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
         }
+
+        // =========================================================================
+        // Googleスプレッドシート（GAS）完全自動同期（JSONP対応・CORS回避版）
+        // =========================================================================
+        const GAS_WEB_APP_URL = 'https://script.google.com/a/macros/sry.hyogo-c.ed.jp/s/AKfycbwiXq20Z2LmUzg751o_G5NfS3YwLP-_LPnRGWBBfUJrkEEhH9sTRccbhKyAibfSOrIRXw/exec';
+        const STORAGE_KEY_STUDENT_ID = 'bio_quiz_student_id';
+
+        let currentStudentId = '';
+        let syncTimer = null;
+
+        // 起動時に生徒IDバーをダッシュボードに自動挿入
+        window.addEventListener('DOMContentLoaded', () => {
+            const syncBar = document.querySelector('.sync-bar');
+            if (syncBar) {
+                syncBar.innerHTML = `
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; width:100%;">
+                        <span class="sync-bar-label">自動保存ID（出席番号など）：</span>
+                        <input type="text" id="student-id-input" placeholder="例: 1-3-15" 
+                               style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; width:140px;">
+                        <button type="button" onclick="setStudentIdAndLoad()" class="btn-sync-save">接続・読込</button>
+                        <span id="gas-sync-status" style="font-size:12px; color:#64748b; margin-left:auto;">未接続</span>
+                    </div>
+                `;
+            }
+
+            // もし前回IDが残っていれば自動接続
+            const savedId = safeGetItem(STORAGE_KEY_STUDENT_ID);
+            if (savedId) {
+                const input = document.getElementById('student-id-input');
+                if (input) input.value = savedId;
+                currentStudentId = savedId;
+                loadFromGAS(savedId);
+            }
+        });
+
+        function setGasStatus(text, color = '#64748b') {
+            const el = document.getElementById('gas-sync-status');
+            if (el) {
+                el.textContent = text;
+                el.style.color = color;
+            }
+        }
+
+        function setStudentIdAndLoad() {
+            const input = document.getElementById('student-id-input');
+            const id = input.value.trim();
+            if (!id) {
+                setGasStatus('IDを入力してください', '#e11d48');
+                return;
+            }
+            currentStudentId = id;
+            safeSetItem(STORAGE_KEY_STUDENT_ID, id);
+            loadFromGAS(id);
+        }
+
+        // JSONPリクエスト（Googleサイトのsandbox iframeでもCORS制限を回避して通信）
+        function jsonpRequest(params, onSuccess, onError) {
+            const cbName = 'bio_jsonp_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+            const script = document.createElement('script');
+            let done = false;
+
+            const cleanup = () => {
+                if (script.parentNode) script.parentNode.removeChild(script);
+                try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+            };
+
+            const timeoutId = setTimeout(() => {
+                if (!done) {
+                    done = true;
+                    cleanup();
+                    if (onError) onError('timeout');
+                }
+            }, 15000);
+
+            window[cbName] = (data) => {
+                if (!done) {
+                    done = true;
+                    clearTimeout(timeoutId);
+                    cleanup();
+                    if (onSuccess) onSuccess(data);
+                }
+            };
+
+            const queryParts = [`callback=${encodeURIComponent(cbName)}`];
+            for (const [k, v] of Object.entries(params)) {
+                queryParts.push(`${encodeURIComponent(k)}=${encodeURIComponent(v)}`);
+            }
+            script.src = `${GAS_WEB_APP_URL}?${queryParts.join('&')}`;
+            script.onerror = () => {
+                if (!done) {
+                    done = true;
+                    clearTimeout(timeoutId);
+                    cleanup();
+                    if (onError) onError('error');
+                }
+            };
+            document.head.appendChild(script);
+        }
+
+        function loadFromGAS(id) {
+            if (!GAS_WEB_APP_URL.startsWith('https://')) {
+                setGasStatus('URLが未設定です', '#e11d48');
+                return;
+            }
+            setGasStatus('読み込み中...', '#0d9488');
+            jsonpRequest(
+                { id: id, action: 'get' },
+                (data) => {
+                    if (data && data.ok) {
+                        progressMap = data.progress || {};
+                        safeSetItem(STORAGE_KEY_PROGRESS, JSON.stringify(progressMap));
+                        updateDashboardStats();
+                        updateMatchedCount();
+                        renderQuestionList();
+                        const count = Object.keys(progressMap).length;
+                        setGasStatus(`✓ 接続済（${count}問記録あり）`, '#059669');
+                    } else {
+                        setGasStatus('読込エラー', '#e11d48');
+                    }
+                },
+                () => {
+                    setGasStatus('通信エラー（オフライン）', '#e11d48');
+                }
+            );
+        }
+
+        function scheduleSaveToGAS() {
+            if (!currentStudentId || !GAS_WEB_APP_URL.startsWith('https://')) return;
+            setGasStatus('保存中...', '#0d9488');
+            clearTimeout(syncTimer);
+            // 連続回答時の通信を減らすため、最後の操作から1秒後に自動送信
+            syncTimer = setTimeout(() => {
+                jsonpRequest(
+                    { id: currentStudentId, action: 'save', progress: JSON.stringify(progressMap) },
+                    (data) => {
+                        if (data && data.ok) {
+                            const count = Object.keys(progressMap).length;
+                            setGasStatus(`✓ 自動保存済（${count}問）`, '#059669');
+                        } else {
+                            setGasStatus('保存失敗', '#e11d48');
+                        }
+                    },
+                    () => {
+                        setGasStatus('保存エラー（再試行してください）', '#e11d48');
+                    }
+                );
+            }, 1000);
+        }
+
+        // 既存の saveProgress() に自動送信をフックする
+        const originalSaveProgress = saveProgress;
+        saveProgress = function() {
+            originalSaveProgress();
+            scheduleSaveToGAS();
+        };
     </script>
 </body>
 </html>
